@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Editor departure flowchart showing administrative backlog splitting into technical tracking and emotional strain">
+  <defs>
+    <style>
+      .base { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+      .heading { font-size: 15px; font-weight: 600; fill: #2f6fed; text-anchor: middle; }
+      .label { font-size: 12px; font-weight: 400; fill: #333333; text-anchor: middle; }
+      .box { fill: #f6f8fc; stroke: #cbd5e0; stroke-width: 1.5; rx: 8; }
+      .accent-box { fill: #f0f4ff; stroke: #2f6fed; stroke-width: 1.5; rx: 8; }
+      .arrow { stroke: #2f6fed; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2f6fed" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="380" fill="#ffffff" />
+
+  <!-- Flowchart Boxes -->
+  
+  <!-- Step 1: Editor Departure -->
+  <g transform="translate(60, 155)">
+    <rect width="160" height="70" class="accent-box" />
+    <text x="80" y="30" class="heading">Editor Departure</text>
+    <text x="80" y="50" class="label">Sudden vacancy</text>
+  </g>
+
+  <!-- Step 2: Administrative Backlog -->
+  <g transform="translate(310, 155)">
+    <rect width="180" height="70" class="box" />
+    <text x="90" y="30" class="heading">Admin Backlog</text>
+    <text x="90" y="50" class="label">Accumulated queue</text>
+  </g>
+
+  <!-- Step 3A: Technical Tracking -->
+  <g transform="translate(580, 75)">
+    <rect width="180" height="70" class="box" />
+    <text x="90" y="30" class="heading">Technical Tracking</text>
+    <text x="90" y="50" class="label">System &amp; manuscript state</text>
+  </g>
+
+  <!-- Step 3B: Emotional Strain -->
+  <g transform="translate(580, 235)">
+    <rect width="180" height="70" class="box" />
+    <text x="90" y="30" class="heading">Emotional Strain</text>
+    <text x="90" y="50" class="label">Team burnout &amp; stress</text>
+  </g>
+
+  <!-- Connecting Arrows -->
+  
+  <!-- Editor Departure -> Admin Backlog -->
+  <path d="M 220 190 L 310 190" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Admin Backlog -> Split (Branching point) -->
+  <path d="M 490 190 L 535 190 L 535 110 L 580 110" class="arrow" marker-end="url(#arrowhead)" />
+  <path d="M 535 190 L 535 270 L 580 270" class="arrow" marker-end="url(#arrowhead)" />
+
+<g opacity="0.72"><rect x="700" y="352" width="112" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><text x="756" y="366.0" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#64748b">scicoagent.com</text></g></svg>
