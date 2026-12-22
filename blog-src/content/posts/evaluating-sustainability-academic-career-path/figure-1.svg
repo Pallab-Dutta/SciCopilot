@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Hierarchical Distributed Peer Architecture">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .zone-bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 12; }
+      .box { fill: #f6f8fc; stroke: #2f6fed; stroke-width: 1.5; rx: 8; }
+      .box-secondary { fill: #f6f8fc; stroke: #cbd5e0; stroke-width: 1.5; rx: 8; }
+      .text-main { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #333333; text-anchor: middle; dominant-baseline: middle; }
+      .text-sub { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 11px; fill: #64748b; text-anchor: middle; dominant-baseline: middle; }
+      .zone-title { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #2f6fed; }
+      .arrow { stroke: #2f6fed; stroke-width: 2; fill: none; stroke-linecap: round; }
+      .arrow-dashed { stroke: #94a3b8; stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" width="820" height="380"/>
+
+  <!-- Hierarchical Zones -->
+  <!-- Zone A: Local Cluster 1 -->
+  <rect class="zone-bg" x="48" y="50" width="220" height="280"/>
+  <text class="zone-title" x="68" y="80">Local Cluster A</text>
+
+  <!-- Zone B: Local Cluster 2 -->
+  <rect class="zone-bg" x="552" y="50" width="220" height="280"/>
+  <text class="zone-title" x="572" y="80">Local Cluster B</text>
+
+  <!-- Zone C: Border / Backbone -->
+  <rect class="zone-bg" x="310" y="50" width="200" height="280" fill="#f1f5f9"/>
+  <text class="zone-title" x="330" y="80">Backbone Border</text>
+
+  <!-- Nodes in Zone A -->
+  <g transform="translate(58, 110)">
+    <rect class="box" x="0" y="0" width="200" height="56"/>
+    <text class="text-main" x="100" y="22">Peer Node A1</text>
+    <text class="text-sub" x="100" y="38">Distributed Ledger</text>
+  </g>
+  <g transform="translate(58, 200)">
+    <rect class="box-secondary" x="0" y="0" width="200" height="56"/>
+    <text class="text-main" x="100" y="22">Peer Node A2</text>
+    <text class="text-sub" x="100" y="38">Local Worker</text>
+  </g>
+
+  <!-- Nodes in Backbone / Border -->
+  <g transform="translate(310, 155)">
+    <rect class="box" x="0" y="0" width="200" height="70"/>
+    <text class="text-main" x="100" y="25">Hierarchical Gateway</text>
+    <text class="text-sub" x="100" y="45">Cross-Border Consensus</text>
+  </g>
+
+  <!-- Nodes in Zone B -->
+  <g transform="translate(562, 110)">
+    <rect class="box" x="0" y="0" width="200" height="56"/>
+    <text class="text-main" x="100" y="22">Peer Node B1</text>
+    <text class="text-sub" x="100" y="38">Distributed Ledger</text>
+  </g>
+  <g transform="translate(562, 200)">
+    <rect class="box-secondary" x="0" y="0" width="200" height="56"/>
+    <text class="text-main" x="100" y="22">Peer Node B2</text>
+    <text class="text-sub" x="100" y="38">Local Worker</text>
+  </g>
+
+  <!-- Intra-cluster and Inter-cluster Connections -->
+  <!-- A1 to A2 -->
+  <path class="arrow-dashed" d="M 158 166 L 158 200"/>
+  <!-- B1 to B2 -->
+  <path class="arrow-dashed" d="M 662 166 L 662 200"/>
+
+  <!-- A1 to Gateway -->
+  <path class="arrow" marker-end="url(#arrow)" d="M 258 138 C 285 138, 285 175, 310 175"/>
+  
+  <!-- Gateway to B1 -->
+  <path class="arrow" marker-end="url(#arrow)" d="M 510 175 C 535 175, 535 138, 562 138"/>
+
+  <!-- Bottom cross-border sync link -->
+  <path class="arrow-dashed" d="M 258 228 C 300 280, 520 280, 562 228"/>
+  <text class="text-sub" x="410" y="275">Encrypted State Sync</text>
+
+<g opacity="0.72"><rect x="700" y="352" width="112" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><text x="756" y="366.0" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#64748b">scicoagent.com</text></g></svg>
