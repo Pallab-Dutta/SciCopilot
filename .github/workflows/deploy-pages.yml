@@ -79,6 +79,7 @@ jobs:
             --exclude='/app.py' \
             --exclude='/serve_hub.py' \
             --exclude='/start_hub.bat' \
+            --exclude='/tools/' \
             ./ _site/
 
       - name: Build the blog

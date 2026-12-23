@@ -1,10 +1,10 @@
 # SciCoagent
 
-> SciCoagent builds AI "Scientist Coagents" that automate the repetitive pain points of academic research, so scientists spend more time on real research. The coagents cover literature and PI discovery, manuscript proofreading, and turning published papers into a thesis, with an AI research coworker taking shape. Benjamin, the proofreader, is the live flagship. Built by a PhD student. Main site: https://scicoagent.com.
+> SciCoagent builds AI "Scientist Coagents" (AI co-agents for scientists): agents that each take one slow, checkable part of research off a scientist's desk, while the scientist keeps the judgment. Two agents are live: Eratost, a research gap discovery engine that maps the literature around your question, and Benjamin, an AI proofreader for academic writing. Built by a PhD student. Main site: https://scicoagent.com.
 
 ## Coagents
 
-- **SciCo-search** (https://eratost.scicoagent.com): find the right literature fast, and surface labs and PIs aligned with your research area and discovery goals.
+- **Eratost** (https://eratost.scicoagent.com; formerly SciCo-search, logo "Eratosthenes"): finds the research gap around your question using AI. You type a research question or hypothesis; it searches published and preprint literature (OpenAlex, arXiv), keeps the papers close to your question, and draws a knowledge landscape: topics as hills of papers, your question as a pin, and the open gaps as named low ground between topics, each with the papers nearest it. Tagline: "A GPS for scientific discovery". It also surfaces the labs and authors working nearest your question.
 - **SciCoauthor**: context-aware help with the manuscript itself. Includes Benjamin, an AI proofreader that goes beyond spell-check, plus an aRAG assistant that turns your published papers into thesis-ready chapters.
 - **SciCo-work** (ideation stage): an AI scientist coworker to think and build research alongside you. Currently taking shape.
 
@@ -14,11 +14,18 @@ Benjamin (https://benjamin.scicoagent.com) is the live flagship coagent. It read
 
 ## Key pages
 
-- [Home](https://scicoagent.com/): the coagent lineup.
+- [Home](https://scicoagent.com/): what SciCoagent is, a live sample of an Eratost knowledge landscape (one real search, its papers, topics and gap), Benjamin, and an FAQ.
 - [Agents](https://scicoagent.com/agents.html): open any coagent.
 - [Benjamin](https://benjamin.scicoagent.com/): the live AI proofreader (has its own llms.txt).
-- [SciCo-search](https://eratost.scicoagent.com): literature and PI discovery.
+- [Eratost](https://eratost.scicoagent.com): research gap discovery (find the research gap around your question using AI).
 - [Blog](https://scicoagent.com/blog/): guides on academic writing and proofreading, plus science explainers written for any-discipline researchers.
+
+## FAQ (from the home page)
+
+- **What are AI scientist coagents?** AI agents that each take one slow, checkable part of research off a scientist's desk, such as searching the literature for a research gap or proofreading a manuscript. The agent does the searching and checking; you keep the judgment and the science.
+- **How does Eratost find a research gap?** It places every relevant paper on a map by meaning, so similar papers sit close together. Where many papers sit, the map rises into a topic. Low ground between topics, close to your question, is where little has been published: Eratost marks those spots as gaps, names them, and lists the papers nearest each one so you can check the gap yourself.
+- **Is it free to try?** Yes. Both agents are free to start; paid plans add more searches and longer documents.
+- **Do the agents replace my judgment?** No. They are co-agents, not autopilots: every gap comes with the papers behind it, and every edit is yours to accept or reject.
 
 ## Blog: proofreading and academic-writing guides
 
