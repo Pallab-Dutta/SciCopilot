@@ -289,6 +289,7 @@ function anchorJourney() {
   setAxis();
 }
 
+if (window.LKG_PRE) window.LKG_PRE(CFG, PEAKS);   // scicoagent.com: the page may adjust CFG / PEAKS before the grid is built
 initJourney(); applyRamp(); applyColors(); applyText(); buildGrid(); computeViewK(); applyCamera(); applyFog();
 
 // ---- cursor -> ground point ----

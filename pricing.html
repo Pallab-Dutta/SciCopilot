@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<title>Pricing | SciCoagent</title>
+<meta name="description" content="SciCoagent pricing. Eratost (research gap discovery) and Benjamin (an AI proofreader for research papers) are billed separately: start free with either, and upgrade only the agent you need.">
+<link rel="canonical" href="https://scicoagent.com/pricing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SciCoagent">
+<meta property="og:title" content="Pricing | SciCoagent">
+<meta property="og:description" content="Eratost and Benjamin are priced separately. Start free with either agent; upgrade only the one you need.">
+<meta property="og:url" content="https://scicoagent.com/pricing.html">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "SciCoagent", "item": "https://scicoagent.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://scicoagent.com/pricing"}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=IBM+Plex+Sans:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sc-bg:#f8f3ea; --sc-surface:#fffdf8; --sc-ink:#1e2a31; --sc-muted:#5b676c; --sc-rule:#ddd3c2;
+  --sc-teal:#2c7489; --sc-warm:#a85049; --sc-green:#5f9170;
+  --sc-mono:'Cutive Mono',ui-monospace,'Courier New',monospace;
+  --sc-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sc-maxw:1180px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--sc-bg); color:var(--sc-ink); font-family:var(--sc-body); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--sc-mono); font-weight:400; -webkit-text-stroke:.6px currentColor; margin:0; letter-spacing:-.01em; line-height:1.14}
+.mono{font-family:var(--sc-mono)}
+.wrap{max-width:var(--sc-maxw); margin:0 auto; padding:0 24px}
+.eyebrow{font-family:var(--sc-mono); -webkit-text-stroke:.35px currentColor; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--sc-teal); margin:0 0 14px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:.5em; font-family:var(--sc-mono); -webkit-text-stroke:.4px currentColor; font-size:15px; letter-spacing:.02em; text-decoration:none; padding:13px 20px; border-radius:999px; border:1px solid transparent; cursor:pointer; line-height:1; transition:filter .18s, border-color .18s, background .18s, color .18s}
+.btn-primary{background:var(--sc-warm); color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--sc-rule); color:var(--sc-ink); background:rgba(255,253,248,.6)}
+.btn-ghost:hover{border-color:var(--sc-teal)}
+.btn-block{width:100%}
+:focus-visible{outline:2px solid var(--sc-teal); outline-offset:3px; border-radius:6px}
+
+/* ---- nav (matches the homepage) ---- */
+.site-nav{position:sticky; top:0; z-index:30; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); background:rgba(248,243,234,.82); border-bottom:1px solid var(--sc-rule)}
+.nav-in{max-width:var(--sc-maxw); margin:0 auto; padding:11px 24px; display:flex; align-items:center; gap:18px}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--sc-mono); -webkit-text-stroke:.55px currentColor; font-size:18px; text-decoration:none; color:var(--sc-ink)}
+.brand-logo{height:28px; width:28px; border-radius:7px; display:block}
+.nav-links{display:flex; gap:4px; margin-left:auto; align-items:center}
+.nav-item{font-family:var(--sc-mono); -webkit-text-stroke:.25px currentColor; font-size:14.5px; color:var(--sc-muted); text-decoration:none; background:none; border:0; cursor:pointer; padding:8px 12px; border-radius:8px}
+.nav-item:hover,.nav-item[aria-expanded="true"],.nav-item.current{color:var(--sc-ink)}
+.signin{margin-left:8px; padding:10px 16px; font-size:14px}
+.menu-wrap{position:relative}
+.agents-menu{position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); width:min(520px,92vw); background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:16px; box-shadow:0 18px 48px -22px rgba(20,30,34,.45); padding:10px; z-index:40; display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.agents-menu[hidden]{display:none}
+.agent-row{display:flex; gap:12px; align-items:center; padding:12px; border-radius:12px; text-decoration:none}
+.agent-row:hover,.agent-row:focus-visible{background:rgba(44,116,137,.09)}
+.agent-ic{flex:0 0 44px; width:44px; height:44px; display:grid; place-items:center; overflow:hidden}
+.agent-ic img{width:36px; height:36px}
+.agent-ic img.bmark{width:36px; height:auto}
+.agent-row b{display:block; font-family:var(--sc-mono); -webkit-text-stroke:.4px currentColor; font-weight:400; font-size:17px}
+.agent-row small{display:block; color:var(--sc-muted); font-size:13.5px; line-height:1.35}
+
+/* ---- page head ---- */
+.phead{text-align:center; padding:34px 0 4px}
+.phead h1{font-size:clamp(30px,4vw,48px)}
+.phead p{color:var(--sc-muted); max-width:60ch; margin:16px auto 0}
+.note{max-width:62ch; margin:18px auto 0; font-family:var(--sc-mono); -webkit-text-stroke:.2px currentColor; font-size:13px; color:var(--sc-teal); background:rgba(44,116,137,.07); border:1px solid rgba(44,116,137,.2); border-radius:12px; padding:12px 16px}
+
+/* ---- billing toggle ---- */
+.toggle{display:flex; justify-content:center; margin:28px 0 8px}
+.toggle-in{display:inline-flex; background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:999px; padding:4px}
+.toggle-in button{font-family:var(--sc-mono); font-size:13.5px; -webkit-text-stroke:.2px currentColor; border:0; background:none; color:var(--sc-muted); padding:8px 18px; border-radius:999px; cursor:pointer}
+.toggle-in button.on{background:var(--sc-ink); color:#fff}
+.toggle-note{text-align:center; font-family:var(--sc-mono); font-size:14px; color:var(--sc-green); margin:10px 0 0}
+
+/* ---- agent picker ---- */
+.controls{display:flex; justify-content:center; align-items:center; gap:16px 22px; flex-wrap:wrap; margin:18px 0 6px; padding:0 24px}
+.agent-pick{display:inline-flex; align-items:center; gap:12px; font-family:var(--sc-mono); font-size:15px; letter-spacing:.01em; color:var(--sc-muted)}
+.pick-label{white-space:nowrap}
+.pick{position:relative}
+.pick-btn{display:inline-flex; align-items:center; gap:10px; font-family:var(--sc-mono); font-size:15px; color:var(--sc-ink); background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:999px; padding:8px 15px; cursor:pointer; line-height:1}
+.pick-btn:hover{border-color:var(--sc-teal)}
+.pick-logo{height:24px; width:auto; display:block}
+.pick-name{-webkit-text-stroke:.3px currentColor}
+.pick-chev{color:var(--sc-teal); font-size:11px; margin-left:1px}
+.pick-menu{position:absolute; top:calc(100% + 8px); left:0; min-width:264px; background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:14px; box-shadow:0 18px 44px -24px rgba(20,30,34,.5); padding:6px; margin:0; list-style:none; z-index:20}
+.pick-menu[hidden]{display:none}
+.pick-opt{display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; cursor:pointer}
+.pick-opt:hover,.pick-opt[aria-selected="true"]{background:rgba(44,116,137,.09)}
+.pick-opt img{height:26px; width:auto; display:block; flex:0 0 auto}
+.pick-opt b{display:block; font-family:var(--sc-mono); -webkit-text-stroke:.3px currentColor; font-weight:400; font-size:15px; color:var(--sc-ink)}
+.pick-opt small{display:block; color:var(--sc-muted); font-size:12.5px; line-height:1.3}
+
+/* ---- agent pricing blocks ---- */
+.agent-block[hidden]{display:none}
+.agent-block{padding:30px 0 8px}
+.agent-block .wrap > header{display:flex; align-items:center; gap:14px; margin:0 0 22px}
+.agent-block .a-mark{height:30px; width:auto; display:block}
+#eratost-block .a-mark{height:40px}
+.agent-block h2{font-size:clamp(22px,2.4vw,28px)}
+.agent-block .a-tag{color:var(--sc-muted); font-size:15px; margin:2px 0 0}
+.plans-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.plan{display:flex; flex-direction:column; background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:18px; padding:24px 22px; position:relative}
+.plan--hi{border-color:var(--sc-warm); box-shadow:0 18px 44px -28px rgba(168,80,73,.6)}
+.plan-badge{position:absolute; top:-11px; left:22px; font-family:var(--sc-mono); font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:var(--sc-warm); border-radius:999px; padding:4px 10px; -webkit-text-stroke:.2px currentColor}
+.plan-name{font-family:var(--sc-mono); -webkit-text-stroke:.45px currentColor; font-size:19px}
+.plan-for{color:var(--sc-muted); font-size:13px; margin:4px 0 0; min-height:2.4em}
+.plan-price{display:flex; align-items:baseline; gap:6px; margin:14px 0 0}
+.plan-price .amt{font-family:var(--sc-mono); -webkit-text-stroke:.5px currentColor; font-size:34px; line-height:1}
+.plan-price .unit{font-family:var(--sc-mono); font-size:13px; color:var(--sc-muted)}
+.plan-sub{font-size:12.5px; color:var(--sc-muted); margin:6px 0 0; min-height:1.4em}
+.plan-save{display:inline-block; font-family:var(--sc-mono); font-size:11px; color:var(--sc-green); background:rgba(95,145,112,.12); border-radius:999px; padding:3px 9px; margin:10px 0 0; min-height:1.2em}
+.plan-save:empty{background:none; padding:0}
+.feats{list-style:none; margin:16px 0 20px; padding:0; flex:1}
+.feats li{font-size:13.5px; line-height:1.4; padding:5px 0 5px 24px; position:relative; color:var(--sc-ink)}
+.feats li .tick{position:absolute; left:0; top:5px; color:var(--sc-green); font-family:var(--sc-mono)}
+.feats li.soon{color:var(--sc-muted)}
+.feats li.soon .tick{color:var(--sc-muted)}
+.soon-pill{font-family:var(--sc-mono); font-size:10px; letter-spacing:.03em; color:var(--sc-muted); border:1px solid var(--sc-rule); border-radius:999px; padding:1px 7px; margin-left:4px; white-space:nowrap}
+.fineprint{color:var(--sc-muted); font-size:12px; margin:16px 0 0; max-width:80ch}
+.enterprise{background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:18px; padding:26px 28px; margin:22px 0 0; display:flex; align-items:center; gap:20px; flex-wrap:wrap}
+.enterprise div{flex:1; min-width:260px}
+.enterprise h3{font-family:var(--sc-mono); -webkit-text-stroke:.4px currentColor; font-size:18px}
+.enterprise p{color:var(--sc-muted); font-size:14px; margin:6px 0 0}
+.team{max-width:var(--sc-maxw); margin:44px auto 0; padding:0 24px}
+.team-card{background:linear-gradient(135deg, rgba(44,116,137,.09), rgba(168,80,73,.07)); border:1px solid var(--sc-rule); border-radius:20px; padding:30px 32px; display:flex; align-items:center; gap:22px 26px; flex-wrap:wrap}
+.team-marks{display:flex; align-items:center; gap:12px}
+.team-marks img{height:34px; width:auto; display:block}
+.team-marks img:first-child{height:44px}
+.team-marks .plus{font-family:var(--sc-mono); font-size:20px; color:var(--sc-muted)}
+.team-text{flex:1; min-width:260px}
+.team-card h2{font-size:clamp(20px,2.2vw,26px)}
+.team-card p{color:var(--sc-muted); font-size:14.5px; margin:8px 0 0; max-width:54ch}
+
+footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); padding:32px 0 40px; color:var(--sc-muted); font-size:13px; margin-top:60px}
+.foot-in{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center}
+.foot-in a{color:var(--sc-muted); text-decoration:none; font-family:var(--sc-mono); font-size:13.5px}
+.foot-in a:hover{color:var(--sc-ink)}
+.foot-in .sp{margin-left:auto}
+.foot-brand{font-family:var(--sc-mono); -webkit-text-stroke:.45px currentColor; color:var(--sc-ink); font-size:15px; display:inline-flex; align-items:center; gap:8px}
+.foot-brand .brand-logo{height:22px; width:22px}
+
+@media (max-width:960px){ .plans-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .plans-grid{grid-template-columns:1fr} .nav-item.opt{display:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="SciCoagent home"><img class="brand-logo" src="assets/scicopilot-logo.png" alt="" width="28" height="28">SciCoagent</a>
+    <div class="nav-links">
+      <div class="menu-wrap">
+        <button id="agentsBtn" class="nav-item" aria-haspopup="true" aria-expanded="false" aria-controls="agentsMenu">Agents &#9662;</button>
+        <div id="agentsMenu" class="agents-menu" hidden>
+          <a class="agent-row" href="https://eratost.scicoagent.com">
+            <span class="agent-ic"><img src="assets/eratosthenes-mark.svg" alt="" width="36" height="36"></span>
+            <span><b>Eratost</b><small>Research gap discovery</small></span>
+          </a>
+          <a class="agent-row" href="https://benjamin.scicoagent.com">
+            <span class="agent-ic"><img class="bmark" src="assets/benjamin-mark.svg" alt="" width="36" height="14"></span>
+            <span><b>Benjamin</b><small>Scientific proofreading</small></span>
+          </a>
+        </div>
+      </div>
+      <a class="nav-item opt" href="/#faq">FAQ</a>
+      <a class="nav-item opt current" href="/pricing.html" aria-current="page">Pricing</a>
+      <a class="nav-item opt" href="/blog/">Blog</a>
+      <a class="btn btn-ghost signin" href="https://eratost.scicoagent.com/search.html">Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phead">
+  <div class="wrap">
+    <h1>Pay for the agent you need.</h1>
+    <p>Eratost and Benjamin do different jobs, so they are priced on their own. Pick an agent to see its plans, and upgrade only the one you use.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="agent-pick">
+    <span class="pick-label">Show pricing for</span>
+    <div class="pick" id="agentPick">
+      <button type="button" class="pick-btn" id="pickBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose an agent">
+        <img class="pick-logo" id="pickLogo" src="assets/eratosthenes-mark.svg" alt="" width="24" height="24">
+        <span class="pick-name" id="pickName">Eratost</span>
+        <span class="pick-chev" aria-hidden="true">&#9662;</span>
+      </button>
+      <ul class="pick-menu" id="pickMenu" role="listbox" aria-label="Agents" hidden>
+        <li class="pick-opt" role="option" data-agent="eratost" aria-selected="true">
+          <img src="assets/eratosthenes-mark.svg" alt="" width="26" height="26">
+          <span><b>Eratost</b><small>Research gap discovery</small></span>
+        </li>
+        <li class="pick-opt" role="option" data-agent="benjamin" aria-selected="false">
+          <img src="assets/benjamin-mark.svg" alt="" width="68" height="26">
+          <span><b>Benjamin</b><small>Scientific proofreading</small></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="toggle-in" role="group" aria-label="Billing period">
+    <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
+    <button type="button" data-period="annual" class="on" aria-pressed="true">Annual</button>
+  </div>
+</div>
+<p class="toggle-note">Annual billing saves up to 50%.</p>
+
+<!-- ════════ ERATOST ════════ -->
+<section class="agent-block" id="eratost-block" aria-label="Eratost pricing">
+  <div class="wrap">
+    <header>
+      <img class="a-mark" src="assets/eratosthenes-mark.svg" alt="Eratost" width="30" height="30">
+      <div><h2>Eratost</h2><p class="a-tag">Find the research gap around your question.</p></div>
+    </header>
+    <div class="plans-grid">
+
+      <article class="plan">
+        <h3 class="plan-name">Free</h3>
+        <p class="plan-for">For everyday literature discovery.</p>
+        <div class="plan-price"><span class="amt">$0</span><span class="unit">forever</span></div>
+        <p class="plan-sub">No card needed</p>
+        <span class="plan-save"></span>
+        <ul class="feats">
+          <li><span class="tick">&#8734;</span> Unlimited quick search</li>
+          <li><span class="tick">&#8734;</span> Unlimited topic maps</li>
+          <li><span class="tick">&#10003;</span> 3 deep searches a month</li>
+          <li><span class="tick">&#10003;</span> 3 Research-Gap Graphs a month, with Impact scores</li>
+          <li><span class="tick">&#10003;</span> Author and PI finder</li>
+          <li><span class="tick">&#10003;</span> Saved sessions and citation export</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://eratost.scicoagent.com">Start free</a>
+      </article>
+
+      <article class="plan plan--hi">
+        <span class="plan-badge">Recommended</span>
+        <h3 class="plan-name">Pro</h3>
+        <p class="plan-for">For researchers mapping their field.</p>
+        <div class="plan-price"><span class="amt" data-monthly="$15" data-annual="$9">$9</span><span class="unit">/month</span></div>
+        <p class="plan-sub" data-monthly="Billed monthly" data-annual="Billed $108 yearly">Billed $108 yearly</p>
+        <span class="plan-save" data-monthly="" data-annual="Save $72 / year">Save $72 / year</span>
+        <ul class="feats">
+          <li><span class="tick">&#10003;</span> <b>Everything in Free</b></li>
+          <li><span class="tick">&#10003;</span> 30 deep searches a month</li>
+          <li><span class="tick">&#10003;</span> 30 Research-Gap Graphs a month, with Impact scores</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="https://eratost.scicoagent.com/pricing.html">Join the Pro waitlist</a>
+      </article>
+
+      <article class="plan">
+        <h3 class="plan-name">Max</h3>
+        <p class="plan-for">For group leaders and heavy users.</p>
+        <div class="plan-price"><span class="amt" data-monthly="$39" data-annual="$24">$24</span><span class="unit">/month</span></div>
+        <p class="plan-sub" data-monthly="Billed monthly" data-annual="Billed $288 yearly">Billed $288 yearly</p>
+        <span class="plan-save" data-monthly="" data-annual="Save $180 / year">Save $180 / year</span>
+        <ul class="feats">
+          <li><span class="tick">&#10003;</span> <b>Everything in Pro</b></li>
+          <li><span class="tick">&#8734;</span> Unlimited deep search*</li>
+          <li><span class="tick">&#8734;</span> Unlimited Research-Gap Graphs*</li>
+          <li class="soon"><span class="tick">&#9719;</span> Research-plan generator <span class="soon-pill">Coming soon</span></li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://eratost.scicoagent.com/pricing.html">Join the Max waitlist</a>
+      </article>
+
+      <article class="plan">
+        <h3 class="plan-name">Team</h3>
+        <p class="plan-for">For labs and research groups.</p>
+        <div class="plan-price"><span class="amt" data-monthly="$24" data-annual="$15">$15</span><span class="unit">/seat/month</span></div>
+        <p class="plan-sub" data-monthly="Billed monthly, from 3 seats" data-annual="Billed $180 per seat yearly, from 3 seats">Billed $180 per seat yearly, from 3 seats</p>
+        <span class="plan-save" data-monthly="" data-annual="Save $108 / seat / year">Save $108 / seat / year</span>
+        <ul class="feats">
+          <li><span class="tick">&#10003;</span> <b>Everything in Pro, for every member</b></li>
+          <li><span class="tick">&#10003;</span> One invoice for the whole group</li>
+          <li><span class="tick">&#10003;</span> Add or remove seats anytime</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://eratost.scicoagent.com/pricing.html">Join the Team waitlist</a>
+      </article>
+
+    </div>
+    <p class="fineprint">*Fair use: up to 300 a month. Quotas reset on the 1st of each month (UTC). Prices in USD; taxes may apply. Eratost paid plans open soon, join a waitlist and we will email you when your plan is ready.</p>
+  </div>
+</section>
+
+<!-- ════════ BENJAMIN ════════ -->
+<section class="agent-block" id="benjamin-block" aria-label="Benjamin pricing" hidden>
+  <div class="wrap">
+    <header>
+      <img class="a-mark" src="assets/benjamin-mark.svg" alt="Benjamin" width="78" height="30">
+      <div><h2>Benjamin</h2><p class="a-tag">An AI proofreader that checks the science in your paper.</p></div>
+    </header>
+    <div class="plans-grid">
+
+      <article class="plan">
+        <h3 class="plan-name">Free</h3>
+        <p class="plan-for">Try it on one paper.</p>
+        <div class="plan-price"><span class="amt">Free</span></div>
+        <p class="plan-sub">1 document / month &middot; up to 2,500 words</p>
+        <span class="plan-save"></span>
+        <ul class="feats">
+          <li><span class="tick">&#10003;</span> Context-aware proofreading of scientific notation, units and author names</li>
+          <li><span class="tick">&#10003;</span> All formats: LaTeX, Word (.docx), plain-text, Markdown, RTF</li>
+          <li><span class="tick">&#10003;</span> Real tracked changes</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://benjamin.scicoagent.com">Start free</a>
+      </article>
+
+      <article class="plan">
+        <h3 class="plan-name">Lite</h3>
+        <p class="plan-for">A one-off pack, not a subscription.</p>
+        <div class="plan-price"><span class="amt">$9</span><span class="unit">one-off</span></div>
+        <p class="plan-sub">15,000 words &middot; never expire</p>
+        <span class="plan-save">No subscription</span>
+        <ul class="feats">
+          <li><span class="tick">&#10003;</span> <b>One paper at Pro quality</b></li>
+          <li><span class="tick">&#10003;</span> 15,000 words that never expire</li>
+          <li><span class="tick">&#10003;</span> Inline math proofreading (symbols, units, subscripts)</li>
+          <li><span class="tick">&#10003;</span> Supported in 95+ languages</li>
+          <li><span class="tick">&#10003;</span> Buy again anytime, or top up Pro and Max</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://benjamin.scicoagent.com/pricing.html">Get Benjamin Lite</a>
+      </article>
+
+      <article class="plan plan--hi">
+        <span class="plan-badge">Most popular</span>
+        <h3 class="plan-name">Pro</h3>
+        <p class="plan-for">For a steady stream of papers.</p>
+        <div class="plan-price"><span class="amt" data-monthly="$12" data-annual="$6">$6</span><span class="unit">/month</span></div>
+        <p class="plan-sub" data-monthly="Billed monthly" data-annual="Billed $72 annually">Billed $72 annually</p>
+        <span class="plan-save" data-monthly="" data-annual="Save $72 / year">Save $72 / year</span>
+        <ul class="feats">
+          <li><span class="tick">&#10003;</span> <b>Everything in Free</b></li>
+          <li><span class="tick">&#10003;</span> Inline math proofreading (symbols, units, subscripts)</li>
+          <li><span class="tick">&#10003;</span> Supported in 95+ languages</li>
+          <li><span class="tick">&#10003;</span> 25,000 words / month (2&ndash;3 papers)</li>
+          <li class="soon"><span class="tick">&#9719;</span> Equation proofreading <span class="soon-pill">Coming soon</span></li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="https://benjamin.scicoagent.com/pricing.html">Get Benjamin Pro</a>
+      </article>
+
+      <article class="plan">
+        <h3 class="plan-name">Max</h3>
+        <p class="plan-for">For nearly unlimited volume.</p>
+        <div class="plan-price"><span class="amt" data-monthly="$25" data-annual="$12.50">$12.50</span><span class="unit">/month</span></div>
+        <p class="plan-sub" data-monthly="Billed monthly" data-annual="Billed $150 annually">Billed $150 annually</p>
+        <span class="plan-save" data-monthly="" data-annual="Save $150 / year">Save $150 / year</span>
+        <ul class="feats">
+          <li><span class="tick">&#10003;</span> <b>Everything in Pro, at nearly 3&times; the volume</b></li>
+          <li><span class="tick">&#10003;</span> 70,000 words / month (nearly unlimited)</li>
+          <li><span class="tick">&#10003;</span> Inline math proofreading</li>
+          <li><span class="tick">&#10003;</span> Supported in 95+ languages</li>
+          <li class="soon"><span class="tick">&#9719;</span> Equation proofreading <span class="soon-pill">Coming soon</span></li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://benjamin.scicoagent.com/pricing.html">Get Benjamin Max</a>
+      </article>
+
+    </div>
+    <div class="enterprise">
+      <div>
+        <h3>Team &amp; Enterprise</h3>
+        <p>Equip your lab, department, or institution. Any mix of Pro and Max accounts, at the same per-seat price, under one centralized plan.</p>
+      </div>
+      <a class="btn btn-primary" href="mailto:contact@scicoagent.com?subject=Benjamin%20Team%20%26%20Enterprise">Talk to us</a>
+    </div>
+    <p class="fineprint">Pro and Max: cancel anytime. Lite is a one-off payment. Secure checkout, UPI and cards in India, international cards worldwide.</p>
+  </div>
+</section>
+
+<!-- ════════ COAGENT TEAM ════════ -->
+<section class="team" aria-label="Make your coagent team">
+  <div class="team-card">
+    <div class="team-marks">
+      <img src="assets/eratosthenes-mark.svg" alt="Eratost" width="34" height="34">
+      <span class="plus">+</span>
+      <img src="assets/benjamin-mark.svg" alt="Benjamin" width="88" height="34">
+    </div>
+    <div class="team-text">
+      <h2>Make your coagent team</h2>
+      <p>Using both agents? Today Eratost and Benjamin are billed on their own plans. A combined team plan, one checkout for the whole workflow from finding the gap to proofreading the paper, is on the way. Tell us and we will set you up early.</p>
+    </div>
+    <a class="btn btn-primary" href="mailto:contact@scicoagent.com?subject=SciCoagent%20coagent%20team%20(Eratost%20%2B%20Benjamin)">Build my team</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="foot-brand"><img class="brand-logo" src="assets/scicopilot-logo.png" alt="" width="22" height="22">SciCoagent</span>
+    <a href="https://eratost.scicoagent.com">Eratost</a>
+    <a href="https://benjamin.scicoagent.com">Benjamin</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/blog/">Blog</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="mailto:contact@scicoagent.com">Contact</a>
+    <span class="sp"></span>
+    <span class="mono">AI co-agents for scientists.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Agents popover */
+  var btn = document.getElementById('agentsBtn'), menu = document.getElementById('agentsMenu');
+  if (btn && menu) {
+    function setM(o){ btn.setAttribute('aria-expanded', o ? 'true' : 'false'); menu.hidden = !o; }
+    btn.addEventListener('click', function(e){ e.stopPropagation(); setM(menu.hidden); });
+    document.addEventListener('click', function(e){ if (!menu.contains(e.target) && e.target !== btn) setM(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden){ setM(false); btn.focus(); } });
+  }
+
+  /* Agent dropdown (custom, with logos): show only the selected agent's plans */
+  var pickBtn = document.getElementById('pickBtn'), pickMenu = document.getElementById('pickMenu');
+  var pickLogo = document.getElementById('pickLogo'), pickName = document.getElementById('pickName');
+  var blocks = { eratost: document.getElementById('eratost-block'), benjamin: document.getElementById('benjamin-block') };
+  var AG = {
+    eratost:  { logo: 'assets/eratosthenes-mark.svg', name: 'Eratost' },
+    benjamin: { logo: 'assets/benjamin-mark.svg',     name: 'Benjamin' }
+  };
+  function showAgent(a){ Object.keys(blocks).forEach(function(k){ if (blocks[k]) blocks[k].hidden = (k !== a); }); }
+  function openMenu(o){ if (pickBtn) pickBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (pickMenu) pickMenu.hidden = !o; }
+  function selectAgent(a){
+    var m = AG[a]; if (!m) return;
+    if (pickLogo) pickLogo.src = m.logo;
+    if (pickName) pickName.textContent = m.name;
+    if (pickMenu) pickMenu.querySelectorAll('.pick-opt').forEach(function(o){ o.setAttribute('aria-selected', o.getAttribute('data-agent') === a ? 'true' : 'false'); });
+    showAgent(a);
+  }
+  if (pickBtn && pickMenu) {
+    pickBtn.addEventListener('click', function(e){ e.stopPropagation(); openMenu(pickMenu.hidden); });
+    pickMenu.querySelectorAll('.pick-opt').forEach(function(o){
+      o.addEventListener('click', function(){ selectAgent(o.getAttribute('data-agent')); openMenu(false); pickBtn.focus(); });
+    });
+    document.addEventListener('click', function(e){ if (!pickMenu.contains(e.target) && !pickBtn.contains(e.target)) openMenu(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !pickMenu.hidden){ openMenu(false); pickBtn.focus(); } });
+    selectAgent('eratost');
+  }
+
+  /* Monthly / Annual billing toggle: swaps every [data-annual] element's text */
+  var period = 'annual';
+  function apply(){
+    document.querySelectorAll('[data-annual]').forEach(function(el){
+      var v = el.getAttribute('data-' + period);
+      if (v !== null) el.textContent = v;
+    });
+  }
+  document.querySelectorAll('.toggle-in button').forEach(function(b){
+    b.addEventListener('click', function(){
+      period = b.getAttribute('data-period');
+      document.querySelectorAll('.toggle-in button').forEach(function(x){
+        var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

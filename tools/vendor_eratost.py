@@ -8,7 +8,7 @@ Writes (all checked in, so the site needs nothing from the Eratost repo at run t
                            except: the scroll story is pinned at its opening state (progress 0: the landscape with its
                            hills, contour colours, paper dots and hover-raised bumps; no pin, path or story frames),
                            the story ends at the page top (so the 3D view scrolls up with the hero for 0.9 screens,
-                           then the flat grid stays behind the page, as on Eratost), hover is ignored over .no-land
+                           then the flat grid stays behind the page, as on Eratost), a window.LKG_PRE(CFG, PEAKS) hook runs before the grid is built, hover is ignored over .no-land
                            elements (cards, nav, sections), and a tap raises hills on phones too.
   js/knowledge-landscape.js  Eratost's Knowledge Landscape renderer (web/js/landscape.js), unchanged.
   index.html (between the lkg-stubs markers)  the story's hidden elements the script reads.
@@ -44,6 +44,9 @@ js = rep(js, "function scrollP() { const h = storyEnd(); return h>0 ? clamp01(sc
          "function scrollP() { return 0; }   // scicoagent.com: the story stays at its opening state (the interactive landscape)")
 js = rep(js, "target.closest('#panel, #toggle, #navwrap, #site')", "target.closest('#panel, #toggle, #navwrap, #site, .no-land')")
 js = rep(js, "if (hovering && s < 0.02 && (!isTouch || sAll >= 0.33)) {", "if (hovering && s < 0.02) {   // scicoagent.com: taps raise hills on phones too")
+js = rep(js, "initJourney(); applyRamp(); applyColors(); applyText(); buildGrid();",
+         "if (window.LKG_PRE) window.LKG_PRE(CFG, PEAKS);   // scicoagent.com: the page may adjust CFG / PEAKS before the grid is built\n"
+         "initJourney(); applyRamp(); applyColors(); applyText(); buildGrid();")
 js = rep(js, "document.body.appendChild(renderer.domElement);",
          "document.body.appendChild(renderer.domElement); renderer.domElement.id = 'lkg-canvas'; renderer.domElement.setAttribute('aria-hidden', 'true');")
 # the story's elements are mounted hidden (lkg-stubs in index.html): every lookup the script makes finds its element
@@ -84,8 +87,29 @@ for p in tm["points"]:
                                     "publisher": q.get("publisher") or q.get("venue"),
                                     "authors": q.get("authors") if isinstance(q.get("authors"), str) else ", ".join(q.get("authors") or [])}
 keep = {k: tm[k] for k in ("points", "clusters", "gaps", "grid", "peaks", "method", "n_points", "projection") if k in tm}
-out = {"query": d.get("base_query"), "topic_map": keep, "papers": papers,
+# author pins as Eratost's backend places them (pipeline.author_pins): the relevance-weighted mean of the author's
+# own papers on this map. The saved session has no author IDs, so papers are matched by the full name (accents and
+# punctuation folded) in each paper's author list. Top 6 by fit, so the small map stays readable.
+import unicodedata
+fold = lambda t: " ".join(re.sub(r"[^a-z ]+", " ", unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()).split())
+pos = {norm(p.get("title")): (i, p) for i, p in enumerate(tm["points"])}
+pins = []
+for rank, au in enumerate(sorted(d.get("authors") or [], key=lambda x: -(x.get("fit") or 0)), 1):
+    n, anchors, mine = fold(au.get("name")), [], []
+    for q in (d.get("publications") or {}).get("papers", []):
+        hit = pos.get(norm(q.get("title")))
+        if hit and any(fold(x) == n for x in str(q.get("authors") or "").split(",")):
+            anchors.append((max(q.get("ai_score") or 0.5, 0.05), hit[1]["x"], hit[1]["y"])); mine.append(hit[0])
+    if not anchors:
+        continue
+    W = sum(w for w, _, _ in anchors)
+    pins.append({"name": au.get("name"), "rank": rank, "fit": au.get("fit"), "institution": au.get("institution") or "",
+                 "h_index": au.get("h_index"), "citations": au.get("citations"), "points": mine, "n": len(mine),
+                 "x": round(sum(w * x for w, x, _ in anchors) / W, 4), "y": round(sum(w * y for w, _, y in anchors) / W, 4)})
+    if len(pins) >= 6:
+        break
+out = {"query": d.get("base_query"), "topic_map": keep, "papers": papers, "author_pins": pins,
        "source": "A saved Eratost search (public OpenAlex / arXiv records only)."}
 open(os.path.join(HERE, "assets", "sample-landscape.json"), "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 print("vendored:", len(js), "bytes of background,", len(src), "bytes of renderer;", len(tm["points"]), "papers,",
-      len(tm.get("gaps", [])), "gaps,", len(papers), "with details; stubs for", len(ids), "elements")
+      len(tm.get("gaps", [])), "gaps,", len(papers), "with details;", len(pins), "author pins; stubs for", len(ids), "elements")
