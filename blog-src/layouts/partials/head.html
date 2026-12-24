@@ -78,6 +78,32 @@
 {{- end }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="{{ "css/blog.css" | relURL }}">
+<style>
+/* ===== Unified site nav (matches the scicoagent.com homepage) ===== */
+.site-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(248,243,234,.9);border-bottom:1px solid #ddd3c2;font-family:'Cutive Mono',ui-monospace,monospace}
+.site-nav .nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:18px}
+.site-nav .brand{display:flex;align-items:center;gap:10px;-webkit-text-stroke:.55px currentColor;font-size:18px;text-decoration:none;color:#1e2a31}
+.site-nav .brand-logo{height:28px;width:28px;border-radius:7px;display:block}
+.site-nav .nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.site-nav .nav-item{font-family:'Cutive Mono',monospace;-webkit-text-stroke:.25px currentColor;font-size:14.5px;color:#5b676c;text-decoration:none;background:none;border:0;cursor:pointer;padding:8px 12px;border-radius:8px;line-height:1.2}
+.site-nav .nav-item:hover,.site-nav .nav-item[aria-expanded="true"],.site-nav .nav-item[aria-current="page"]{color:#1e2a31}
+.site-nav .menu-wrap{position:relative}
+.site-nav .agents-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(520px,92vw);background:#fffdf8;border:1px solid #ddd3c2;border-radius:16px;box-shadow:0 18px 48px -22px rgba(20,30,34,.45);padding:10px;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.site-nav .agents-menu[hidden]{display:none}
+.site-nav .agent-row{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;text-decoration:none;color:#1e2a31}
+.site-nav .agent-row:hover,.site-nav .agent-row:focus-visible{background:rgba(44,116,137,.09)}
+.site-nav .agent-ic{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;overflow:hidden}
+.site-nav .agent-ic img{width:36px;height:36px}
+.site-nav .agent-ic img.bmark{width:36px;height:auto}
+.site-nav .agent-row b{display:block;font-family:'Cutive Mono',monospace;-webkit-text-stroke:.4px currentColor;font-weight:400;font-size:17px}
+.site-nav .agent-row small{display:block;color:#5b676c;font-size:13.5px;line-height:1.35;-webkit-text-stroke:0}
+.site-nav .btn-nav-signin{margin-left:8px;padding:10px 16px;font-family:'Cutive Mono',monospace;-webkit-text-stroke:.4px currentColor;font-size:14px;color:#1e2a31;text-decoration:none;border:1px solid #ddd3c2;border-radius:999px;background:rgba(255,253,248,.6)}
+.site-nav .btn-nav-signin:hover{border-color:#2c7489}
+.site-nav .sc-theme-toggle{display:inline-flex;align-items:center;color:#5b676c}
+.site-nav .sc-theme-toggle:hover{color:#1e2a31}
+.site-nav .sc-theme-toggle svg{width:18px;height:18px}
+@media (max-width:560px){.site-nav .nav-item.opt{display:none}}
+</style>
 {{- with $chrome }}
 {{ partial (printf "product/%s-head.html" .) $ }}
 {{- end }}
