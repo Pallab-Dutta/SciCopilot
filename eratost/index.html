@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<title>Eratost | Find the research gap around your question</title>
+<meta name="description" content="Eratost is an AI research-gap discovery agent. Type a hypothesis; it runs an optimized academic search, ranks papers by how well they match your intent, and maps the field as a knowledge landscape so the open research gaps stand out. Free to start.">
+<link rel="canonical" href="https://scicoagent.com/eratost">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SciCoagent">
+<meta property="og:title" content="Eratost | Find the research gap around your question">
+<meta property="og:description" content="Ask. Rank. Map. Eratost maps the literature around your hypothesis and marks the open research gaps. Free to start.">
+<meta property="og:url" content="https://scicoagent.com/eratost">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"SciCoagent","item":"https://scicoagent.com/"},
+      {"@type":"ListItem","position":2,"name":"Eratost","item":"https://scicoagent.com/eratost"}
+    ]},
+    {"@type":"SoftwareApplication","name":"Eratost","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://scicoagent.com/eratost","description":"An AI research-gap discovery agent: it searches the literature around your hypothesis, ranks papers by how well they match your intent, and maps the field as a knowledge landscape to reveal open research gaps.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SciCoagent","url":"https://scicoagent.com"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"What does Eratost do?","acceptedAnswer":{"@type":"Answer","text":"Eratost finds the research gap around your question using AI. You type a research question or hypothesis; it searches the published and preprint literature, keeps the papers close to your question, and draws them as a knowledge landscape: topics as hills, your question as a pin, and the open gaps as the empty ground between the topics."}},
+      {"@type":"Question","name":"Why Eratost and not an LLM?","acceptedAnswer":{"@type":"Answer","text":"Because true discovery begins at the edge of existing knowledge. As researchers, we acknowledge the challenges to find real knowledge gaps, but never want an LLM to hallucinate it. Eratost uses AI and physics to map knowledge density around your hypothesis, and detect open research gaps that are yet to be closed."}},
+      {"@type":"Question","name":"How does Eratost find a research gap?","acceptedAnswer":{"@type":"Answer","text":"It places every relevant paper on a map by its contribution, so similar papers sit close together. Where many papers sit, the map rises into a topic. Low ground between topics, close to your question, is where little has been published: Eratost marks those spots as gaps, labels the underlying hypothesis, and lists the papers nearest each one so you can check the gap yourself."}},
+      {"@type":"Question","name":"Is Eratost free to try?","acceptedAnswer":{"@type":"Answer","text":"Yes. Eratost is free to start, with unlimited quick search and topic maps and a few deep searches and Research-Gap Graphs each month. Paid plans add more; see the pricing page."}}
+    ]}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=IBM+Plex+Sans:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sc-bg:#f8f3ea; --sc-surface:#fffdf8; --sc-ink:#1e2a31; --sc-muted:#5b676c; --sc-rule:#ddd3c2;
+  --sc-teal:#2c7489; --sc-warm:#a85049; --sc-green:#5f9170;
+  --sc-mono:'Cutive Mono',ui-monospace,'Courier New',monospace;
+  --sc-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sc-maxw:1180px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--sc-bg); color:var(--sc-ink); font-family:var(--sc-body); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--sc-mono); font-weight:400; -webkit-text-stroke:.6px currentColor; margin:0; letter-spacing:-.01em; line-height:1.14}
+.mono{font-family:var(--sc-mono)}
+.wrap{max-width:var(--sc-maxw); margin:0 auto; padding:0 24px}
+.eyebrow{font-family:var(--sc-mono); -webkit-text-stroke:.35px currentColor; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--sc-teal); margin:0 0 14px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:.5em; font-family:var(--sc-mono); -webkit-text-stroke:.4px currentColor; font-size:15px; letter-spacing:.02em; text-decoration:none; padding:13px 22px; border-radius:999px; border:1px solid transparent; cursor:pointer; line-height:1; transition:filter .18s, border-color .18s}
+.btn-primary{background:var(--sc-warm); color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--sc-rule); color:var(--sc-ink); background:rgba(255,253,248,.6)}
+.btn-ghost:hover{border-color:var(--sc-teal)}
+:focus-visible{outline:2px solid var(--sc-teal); outline-offset:3px; border-radius:6px}
+
+/* nav */
+.site-nav{position:sticky; top:0; z-index:30; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); background:rgba(248,243,234,.82); border-bottom:1px solid var(--sc-rule)}
+.nav-in{max-width:var(--sc-maxw); margin:0 auto; padding:11px 24px; display:flex; align-items:center; gap:18px}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--sc-mono); -webkit-text-stroke:.55px currentColor; font-size:18px; text-decoration:none; color:var(--sc-ink)}
+.brand-logo{height:28px; width:28px; border-radius:7px; display:block}
+.nav-links{display:flex; gap:4px; margin-left:auto; align-items:center}
+.nav-item{font-family:var(--sc-mono); -webkit-text-stroke:.25px currentColor; font-size:14.5px; color:var(--sc-muted); text-decoration:none; background:none; border:0; cursor:pointer; padding:8px 12px; border-radius:8px}
+.nav-item:hover,.nav-item[aria-expanded="true"]{color:var(--sc-ink)}
+.signin{margin-left:8px; padding:10px 16px; font-size:14px}
+.menu-wrap{position:relative}
+.agents-menu{position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); width:min(520px,92vw); background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:16px; box-shadow:0 18px 48px -22px rgba(20,30,34,.45); padding:10px; z-index:40; display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.agents-menu[hidden]{display:none}
+.agent-row{display:flex; gap:12px; align-items:center; padding:12px; border-radius:12px; text-decoration:none}
+.agent-row:hover,.agent-row:focus-visible{background:rgba(44,116,137,.09)}
+.agent-ic{flex:0 0 44px; width:44px; height:44px; display:grid; place-items:center; overflow:hidden}
+.agent-ic img{width:36px; height:36px}
+.agent-ic img.bmark{width:36px; height:auto}
+.agent-row b{display:block; font-family:var(--sc-mono); -webkit-text-stroke:.4px currentColor; font-weight:400; font-size:17px}
+.agent-row small{display:block; color:var(--sc-muted); font-size:13.5px; line-height:1.35}
+
+/* hero */
+.hero{padding:70px 0 40px; text-align:center}
+.hero .mark{height:52px; width:auto; margin:0 auto 18px; display:block}
+.hero h1{font-size:clamp(30px,4.4vw,52px)}
+.hero .tag{font-family:var(--sc-mono); -webkit-text-stroke:.3px currentColor; color:var(--sc-teal); font-size:clamp(15px,1.7vw,19px); letter-spacing:.06em; margin:14px 0 0}
+.hero .lead{max-width:62ch; margin:18px auto 0; color:var(--sc-ink)}
+.hero .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:28px 0 0}
+
+/* sections */
+section{padding:46px 0}
+.sec-h{font-size:clamp(22px,2.6vw,30px); text-align:center}
+.sec-sub{text-align:center; color:var(--sc-muted); max-width:60ch; margin:12px auto 0}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:34px 0 0}
+.step{background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:16px; padding:24px}
+.step .n{font-family:var(--sc-mono); -webkit-text-stroke:.4px currentColor; color:var(--sc-teal); font-size:14px; letter-spacing:.1em}
+.step h3{font-size:19px; margin:8px 0 6px}
+.step p{color:var(--sc-muted); font-size:14.5px; margin:0}
+.feat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:30px 0 0}
+.feat{background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:14px; padding:18px 20px}
+.feat h3{font-family:var(--sc-mono); -webkit-text-stroke:.35px currentColor; font-size:16px; margin:0 0 6px}
+.feat p{color:var(--sc-muted); font-size:14px; margin:0}
+.faq-list{max-width:800px; margin:30px auto 0}
+.faq-list details{border-bottom:1px solid var(--sc-rule); padding:16px 0}
+.faq-list summary{font-family:var(--sc-mono); -webkit-text-stroke:.3px currentColor; font-size:17px; cursor:pointer; list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::before{content:"+ "; color:var(--sc-teal)}
+.faq-list details[open] summary::before{content:"\2212 "}
+.faq-list p{color:var(--sc-muted); margin:12px 0 0; font-family:var(--sc-body)}
+.band{background:var(--sc-surface); border-top:1px solid var(--sc-rule); border-bottom:1px solid var(--sc-rule); text-align:center}
+.band h2{font-size:clamp(22px,2.6vw,30px)}
+.band .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:22px 0 0}
+
+footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); padding:32px 0 40px; color:var(--sc-muted); font-size:13px}
+.foot-in{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center}
+.foot-in a{color:var(--sc-muted); text-decoration:none; font-family:var(--sc-mono); font-size:13.5px}
+.foot-in a:hover{color:var(--sc-ink)}
+.foot-in .sp{margin-left:auto}
+.foot-brand{font-family:var(--sc-mono); -webkit-text-stroke:.45px currentColor; color:var(--sc-ink); font-size:15px; display:inline-flex; align-items:center; gap:8px}
+.foot-brand .brand-logo{height:22px; width:22px}
+
+@media (max-width:820px){ .steps,.feat-grid{grid-template-columns:1fr} }
+@media (max-width:560px){ .nav-item.opt{display:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="SciCoagent home"><img class="brand-logo" src="/assets/scicopilot-logo.png" alt="" width="28" height="28">SciCoagent</a>
+    <div class="nav-links">
+      <div class="menu-wrap">
+        <button id="agentsBtn" class="nav-item" aria-haspopup="true" aria-expanded="false" aria-controls="agentsMenu">Agents &#9662;</button>
+        <div id="agentsMenu" class="agents-menu" hidden>
+          <a class="agent-row" href="/eratost">
+            <span class="agent-ic"><img src="/assets/eratosthenes-mark.svg" alt="" width="36" height="36"></span>
+            <span><b>Eratost</b><small>Research gap discovery</small></span>
+          </a>
+          <a class="agent-row" href="/benjamin">
+            <span class="agent-ic"><img class="bmark" src="/assets/benjamin-mark.svg" alt="" width="36" height="14"></span>
+            <span><b>Benjamin</b><small>Scientific proofreading</small></span>
+          </a>
+        </div>
+      </div>
+      <a class="nav-item opt" href="/#faq">FAQ</a>
+      <a class="nav-item opt" href="/pricing.html">Pricing</a>
+      <a class="nav-item opt" href="/blog/">Blog</a>
+      <a class="btn btn-ghost signin" href="https://eratost.scicoagent.com/search.html">Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="mark" src="/assets/eratosthenes-mark.svg" alt="Eratost" width="52" height="52">
+    <p class="eyebrow">Research gap discovery</p>
+    <h1>Find the research gap<br>around your question.</h1>
+    <p class="tag">Ask. Rank. Map.</p>
+    <p class="lead">Eratost turns a research topic into an optimized academic search, ranks papers by how well they match your intent, and maps the field as a knowledge landscape, so the open research gaps around your hypothesis stand out.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://eratost.scicoagent.com">Try Eratost &rarr;</a>
+      <a class="btn btn-ghost" href="/pricing.html">See pricing</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section aria-label="How Eratost works">
+  <div class="wrap">
+    <h2 class="sec-h">Ask. Rank. Map.</h2>
+    <p class="sec-sub">From a question to the open gaps around it, in minutes instead of months of literature survey.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01 &middot; ASK</div><h3>Type a hypothesis</h3><p>Describe your research question in plain language. Eratost expands it into an optimized academic search across the published and preprint literature.</p></div>
+      <div class="step"><div class="n">02 &middot; RANK</div><h3>Keep the closest work</h3><p>An AI relevance match keeps the papers that actually fit your intent, and lets you find the authors and principal investigators behind them.</p></div>
+      <div class="step"><div class="n">03 &middot; MAP</div><h3>See the gaps</h3><p>Every relevant paper is placed by its contribution: topics rise into hills, your question sits as a pin, and the low ground between topics is where little has been published, the open gaps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Features">
+  <div class="wrap">
+    <h2 class="sec-h">What Eratost gives you</h2>
+    <div class="feat-grid">
+      <div class="feat"><h3>Knowledge landscape</h3><p>The field drawn as a map: topics as hills, your question as a pin, and the research gaps as the empty ground between them.</p></div>
+      <div class="feat"><h3>AI relevance match</h3><p>Papers ranked by how well they match your intent, not just keyword overlap, so the closest prior work rises to the top.</p></div>
+      <div class="feat"><h3>Research-Gap Graphs</h3><p>Each gap is labelled with its underlying hypothesis and backed by its nearest papers, with Impact scores, so you can confirm it yourself.</p></div>
+      <div class="feat"><h3>Author &amp; PI finder</h3><p>See the authors and principal investigators behind the work closest to your question.</p></div>
+      <div class="feat"><h3>Deep search</h3><p>Go beyond a quick look with deeper passes over the literature when a question needs them.</p></div>
+      <div class="feat"><h3>Saved sessions &amp; export</h3><p>Keep your searches and export citations to carry the results into your own workflow.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Map the gaps around your hypothesis.</h2>
+    <p class="sec-sub">Free to start, no card needed. Your first maps are on us.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://eratost.scicoagent.com">Try Eratost &rarr;</a>
+      <a class="btn btn-ghost" href="/pricing.html">Pricing</a>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Questions">
+  <div class="wrap">
+    <h2 class="sec-h">Questions</h2>
+    <div class="faq-list">
+      <details><summary>What does Eratost do?</summary><p>Eratost finds the research gap around your question using AI. You type a research question or hypothesis; it searches the published and preprint literature, keeps the papers close to your question, and draws them as a knowledge landscape: topics as hills, your question as a pin, and the open gaps as the empty ground between the topics.</p></details>
+      <details><summary>Why Eratost and not an LLM?</summary><p>Because true discovery begins at the edge of existing knowledge. As researchers, we acknowledge the challenges to find real knowledge gaps, but never want an LLM to hallucinate it. Eratost uses AI and physics to map knowledge density around your hypothesis, and detect open research gaps that are yet to be closed.</p></details>
+      <details><summary>How does Eratost find a research gap?</summary><p>It places every relevant paper on a map by its contribution, so similar papers sit close together. Where many papers sit, the map rises into a topic. Low ground between topics, close to your question, is where little has been published: Eratost marks those spots as gaps, labels the underlying hypothesis, and lists the papers nearest each one so you can check the gap yourself.</p></details>
+      <details><summary>Is Eratost free to try?</summary><p>Yes. Eratost is free to start, with unlimited quick search and topic maps and a few deep searches and Research-Gap Graphs each month. Paid plans add more; see the <a href="/pricing.html">pricing page</a>.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="foot-brand"><img class="brand-logo" src="/assets/scicopilot-logo.png" alt="" width="22" height="22">SciCoagent</span>
+    <a href="/eratost">Eratost</a>
+    <a href="/benjamin">Benjamin</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/blog/">Blog</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="mailto:contact@scicoagent.com">Contact</a>
+    <span class="sp"></span>
+    <span class="mono">AI co-agents for scientists.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('agentsBtn'), menu=document.getElementById('agentsMenu');
+  if(btn&&menu){
+    function setM(o){ btn.setAttribute('aria-expanded', o?'true':'false'); menu.hidden=!o; }
+    btn.addEventListener('click', function(e){ e.stopPropagation(); setM(menu.hidden); });
+    document.addEventListener('click', function(e){ if(!menu.contains(e.target)&&e.target!==btn) setM(false); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&!menu.hidden){ setM(false); btn.focus(); } });
+  }
+})();
+</script>
+</body>
+</html>
