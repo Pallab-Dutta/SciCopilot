@@ -1,10 +1,14 @@
-{{- /* The origin of the product site that owns this page (e.g. "https://benjamin.scicoagent.com"),
-     or "" when the page lives on this blog. A post belongs to a product when its front-matter
-     `agent` has an entry in params.productBlogs. On that product's own build (params.productKey)
-     the page is local, so this returns "". */ -}}
+{{- /* Central-blog consolidation. The SciCoagent blog at scicoagent.com/blog is the canonical home
+     for EVERY post. On a PRODUCT build (params.productKey set, e.g. benjamin / eratosthenes), a post
+     that belongs to that product is published as a redirect to its canonical copy on the central
+     blog, so the product subdomain's /blog sends a meta-refresh + matching canonical to
+     scicoagent.com/blog and all ranking consolidates there. On the central build (no productKey)
+     this returns "" so the post renders in full as the canonical page.
+     (This is the reverse of the earlier setup, which made the subdomain canonical.) */ -}}
 {{- $home := "" -}}
 {{- $agent := .Params.agent | default "" -}}
-{{- if and $agent (ne $agent (site.Params.productKey | default "")) -}}
-  {{- with site.Params.productBlogs -}}{{- with index . $agent -}}{{- $home = . -}}{{- end -}}{{- end -}}
+{{- $pk := site.Params.productKey | default "" -}}
+{{- if and $agent $pk (eq $agent $pk) -}}
+  {{- $home = site.Params.suiteURL | default "https://scicoagent.com/" -}}
 {{- end -}}
 {{- return $home -}}
