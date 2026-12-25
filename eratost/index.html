@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciCoagent">
 <meta property="og:title" content="Eratost | Find the research gap around your question">
-<meta property="og:description" content="Ask. Rank. Map. Eratost maps the literature around your hypothesis and marks the open research gaps. Free to start.">
+<meta property="og:description" content="Map your knowledge gap. Eratost maps the literature around your hypothesis and marks the open research gaps. Free to start.">
 <meta property="og:url" content="https://scicoagent.com/eratost/">
 <meta name="twitter:card" content="summary">
 
@@ -38,6 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=IBM+Plex+Sans:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 <style>
 :root{
   --sc-bg:#f8f3ea; --sc-surface:#fffdf8; --sc-ink:#1e2a31; --sc-muted:#5b676c; --sc-rule:#ddd3c2;
@@ -82,23 +83,40 @@ h1,h2,h3{font-family:var(--sc-mono); font-weight:400; -webkit-text-stroke:.6px c
 .agent-row b{display:block; font-family:var(--sc-mono); -webkit-text-stroke:.4px currentColor; font-weight:400; font-size:17px}
 .agent-row small{display:block; color:var(--sc-muted); font-size:13.5px; line-height:1.35}
 
-/* hero */
-.hero{padding:70px 0 40px; text-align:center}
-.hero .mark{height:52px; width:auto; margin:0 auto 18px; display:block}
-.hero h1{font-size:clamp(30px,4.4vw,52px)}
-.hero .tag{font-family:var(--sc-mono); -webkit-text-stroke:.3px currentColor; color:var(--sc-teal); font-size:clamp(15px,1.7vw,19px); letter-spacing:.06em; margin:14px 0 0}
-.hero .lead{max-width:62ch; margin:18px auto 0; color:var(--sc-ink)}
-.hero .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:28px 0 0}
+/* the full Knowledge Landscape panel (self-styled by knowledge-landscape.js) needs a container-query context */
+.kl-host{container-type:inline-size; width:100%; margin:0 auto}
+/* keep the showcase compact: the first topic is pinned so its sub-areas show, but hide its full paper dump */
+.kl-host .kl-plist{display:none !important}
+/* de-emphasise every list row except the pinned one, so the figure doesn't feel busy */
+.kl-host .kl-row:not(.on){opacity:.5; transition:opacity .15s}
+.kl-host .kl-row.on{opacity:1}
+.kl-host .kl-row:not(.on):hover{opacity:.85}
+/* topic A/B/C labels overlaid on the clusters */
+.kl-host .kl-ovl{position:absolute; inset:0; pointer-events:none; z-index:2}
+.kl-host .kl-ovl .tlab{position:absolute; transform:translate(-50%,-100%); white-space:nowrap; font-family:var(--sc-mono); -webkit-text-stroke:.3px currentColor; font-size:12px; line-height:1.1; padding:2px 6px; border-radius:6px; background:rgba(255,253,248,.92); border:1px solid currentColor}
+/* a single legend bar on top of the whole widget (map + cards), holding every key */
+.kl-legbar{display:flex; flex-wrap:wrap; align-items:stretch; justify-content:center; margin:0 auto 16px; border:1px solid var(--sc-rule); border-radius:10px; background:#fff; overflow:hidden; font-family:var(--sc-mono); font-size:12px; color:var(--sc-muted)}
+/* match .kl's width and its exact centring trick so the bar lines up with the map + cards below */
+@media(min-width:761px){.kl-legbar{width:min(1160px, calc(100% - 56px)); position:relative; left:50%; transform:translateX(-50%)}}
+.kl-legbar .cell{display:flex; align-items:center; gap:9px; padding:9px 15px; border-right:1px solid var(--sc-rule)}
+.kl-legbar .cell:last-child{border-right:0}
+.kl-legbar .cell.den{flex-direction:column; align-items:flex-start; gap:3px}
+.kl-legbar b{font-weight:600; color:var(--sc-ink)}
+.kl-legbar .sw{display:flex; height:9px; width:120px; border-radius:3px; overflow:hidden; border:1px solid rgba(0,0,0,.08)}
+.kl-legbar .sw i{flex:1; border:0}
+.kl-legbar .ends{display:flex; justify-content:space-between; width:120px}
+.kl-legbar .qpin{flex:0 0 auto; width:15px; height:18px}
+.kl-legbar .qtext{color:var(--sc-ink); font-style:italic}
+.kl-legbar .dot{flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:#3a3634}
+.kl-legbar .aupin{flex:0 0 auto; width:13px; height:16px; display:block}
+.kl-legbar label{display:flex; align-items:center; gap:7px; cursor:pointer; color:var(--sc-ink)}
+.kl-legbar label input{cursor:pointer; margin:0}
+@media(max-width:640px){.kl-legbar .cell{border-right:0; border-bottom:1px solid var(--sc-rule)} .kl-legbar .cell:last-child{border-bottom:0}}
 
-/* sections */
+/* my own sections */
 section{padding:46px 0}
 .sec-h{font-size:clamp(22px,2.6vw,30px); text-align:center}
 .sec-sub{text-align:center; color:var(--sc-muted); max-width:60ch; margin:12px auto 0}
-.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:34px 0 0}
-.step{background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:16px; padding:24px}
-.step .n{font-family:var(--sc-mono); -webkit-text-stroke:.4px currentColor; color:var(--sc-teal); font-size:14px; letter-spacing:.1em}
-.step h3{font-size:19px; margin:8px 0 6px}
-.step p{color:var(--sc-muted); font-size:14.5px; margin:0}
 .feat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:30px 0 0}
 .feat{background:var(--sc-surface); border:1px solid var(--sc-rule); border-radius:14px; padding:18px 20px}
 .feat h3{font-family:var(--sc-mono); -webkit-text-stroke:.35px currentColor; font-size:16px; margin:0 0 6px}
@@ -122,7 +140,65 @@ footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); pad
 .foot-brand{font-family:var(--sc-mono); -webkit-text-stroke:.45px currentColor; color:var(--sc-ink); font-size:15px; display:inline-flex; align-items:center; gap:8px}
 .foot-brand .brand-logo{height:22px; width:22px}
 
-@media (max-width:820px){ .steps,.feat-grid{grid-template-columns:1fr} }
+/* ── Eratost #try + #showcase sections cloned from eratost.scicoagent.com, scoped to .eh ───────── */
+.eh { --bg:#f7f4ee; --bg-alt:#eeeae1; --surface:#fffdf9; --border:#dcd5c7;
+  --text:#1e2a31; --muted:#5e6a71; --slate:#6e7a82;
+  --accent:#ba5757; --accent-dark:#9c4343;
+  --red-soft:#f3dcd9; --slate-soft:#dfe5e8;
+  --shadow:0 8px 24px -12px rgba(30,42,49,.28);
+  --radius:16px;
+  --font-serif:"Cutive Mono",monospace;
+  --font-sans:"Cutive Mono",monospace;
+  --font-prose:"Lora",Georgia,"Times New Roman",serif; }
+.eh, .eh * { margin:0;padding:0;box-sizing:border-box }
+.eh { font-family:var(--font-sans);font-weight:700;color:var(--text); line-height:1.6;-webkit-font-smoothing:antialiased }
+.eh a { color:inherit;text-decoration:none }
+.eh img, .eh svg { display:block;max-width:100% }
+.eh section { padding:3.6rem 24px 2.4rem; max-width:var(--sc-maxw); margin:0 auto }
+.eh .reveal { opacity:0;transform:translateY(22px);transition:opacity .7s ease-out,transform .7s ease-out }
+.eh .reveal.in-view { opacity:1;transform:translateY(0) }
+.eh .section-title { font-family:var(--font-serif);font-size:clamp(1.7rem,4vw,2.4rem);text-align:center;margin-bottom:.75rem;line-height:1.16 }
+.eh .section-sub { text-align:center;color:var(--muted);max-width:650px;margin:0 auto 3rem;font-size:1rem }
+.eh .vh { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap }
+.eh .try-mark { height:46px;width:auto;margin:0 auto .85rem }
+.eh .try { position:relative }
+.eh .try::before { content:"";position:absolute;inset:8% 4%;z-index:-1;border-radius:40px;filter:blur(40px);opacity:.75;
+  background:radial-gradient(40% 60% at 22% 40%,rgba(186,87,87,.22),transparent 70%),radial-gradient(45% 60% at 80% 60%,rgba(110,122,130,.22),transparent 70%) }
+.eh .try__glass { max-width:820px;margin:0 auto;text-align:center;padding:3rem 2.2rem 2.4rem;border-radius:28px;
+  background:rgba(255,253,249,.55);border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 50px -20px rgba(30,42,49,.35);
+  backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2) }
+.eh .try__sub { color:var(--muted);margin:0 auto 1.6rem;font-size:1.02rem }
+.eh .try__form { display:flex;gap:.5rem;padding:.45rem;border-radius:999px;background:#fff;border:1.5px solid var(--border);
+  box-shadow:0 6px 20px -10px rgba(30,42,49,.3);transition:border-color .2s,box-shadow .2s }
+.eh .try__form:focus-within { border-color:var(--accent-dark);box-shadow:0 0 0 4px rgba(186,87,87,.14),0 6px 20px -10px rgba(30,42,49,.3) }
+.eh .try__input { flex:1;min-width:0;border:0;outline:0;background:transparent;padding:.7rem 1rem;
+  font-family:var(--font-prose);font-weight:400;font-size:1.05rem;color:var(--text) }
+.eh .try__input::placeholder { color:#9aa3a8 }
+.eh .try__go { flex:none;border:0;border-radius:999px;padding:.75rem 1.35rem;cursor:pointer;background:var(--accent-dark);color:#fff;
+  font-family:var(--font-sans);font-weight:700;font-size:1rem;transition:background .2s,transform .2s }
+.eh .try__go:hover { background:var(--text) } .eh .try__go:active { transform:scale(.97) }
+.eh .try__ex { display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.1rem }
+.eh .try__ex button { border:1px solid var(--border);background:rgba(255,255,255,.6);color:var(--muted);border-radius:999px;
+  padding:.38rem .85rem;font-family:var(--font-prose);font-weight:400;font-size:.86rem;cursor:pointer;transition:all .2s }
+.eh .try__ex button:hover { color:var(--accent-dark);border-color:var(--accent-dark);background:#fff }
+.eh .try__fine { margin-top:1.2rem;font-size:.8rem;color:var(--slate);font-weight:400 }
+.eh .showcase-wrap { background:var(--bg-alt);border-radius:28px;padding:2.6rem 1.6rem }
+.eh .showcase-wrap .section-sub { margin-bottom:1.8rem }
+@media(max-width:760px){
+  .eh section { padding:3rem 16px 2rem }
+  .eh .showcase-wrap { padding:1.6rem .9rem }
+}
+@media(max-width:600px){
+  .eh .try__glass { padding:2.2rem 1.1rem 1.8rem;border-radius:22px }
+  .eh .try__form { flex-direction:column;border-radius:20px }
+  .eh .try__go { width:100% }
+}
+@media(prefers-reduced-motion:reduce){
+  .eh .reveal { transition:none!important;opacity:1!important;transform:none!important }
+}
+
+@media (max-width:820px){ .feat-grid{grid-template-columns:1fr} }
 @media (max-width:560px){ .nav-item.opt{display:none} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 </style>
@@ -145,50 +221,57 @@ footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); pad
           </a>
         </div>
       </div>
-      <a class="nav-item opt" href="/#faq">FAQ</a>
+      <a class="nav-item opt" href="#faq">FAQ</a>
       <a class="nav-item opt" href="/pricing.html">Pricing</a>
       <a class="nav-item opt" href="/blog/">Blog</a>
-      <a class="btn btn-ghost signin" href="https://eratost.scicoagent.com/search.html">Sign in</a>
+      <a class="btn btn-ghost signin" href="https://eratost.scicoagent.com/search.html">Open Eratost</a>
     </div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <img class="mark" src="/assets/eratosthenes-mark.svg" alt="Eratost" width="52" height="52">
-    <p class="eyebrow">Research gap discovery</p>
-    <h1>Find the research gap<br>around your question.</h1>
-    <p class="tag">Ask. Rank. Map.</p>
-    <p class="lead">Eratost turns a research topic into an optimized academic search, ranks papers by how well they match your intent, and maps the field as a knowledge landscape, so the open research gaps around your hypothesis stand out.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://eratost.scicoagent.com/#try">Try Eratost &rarr;</a>
-      <a class="btn btn-ghost" href="/pricing.html">See pricing</a>
+<div class="eh">
+  <!-- Try it (first thing on the page): the first map free, no signup (hands off to the app at search.html?guest=1) -->
+  <section class="try" id="try" aria-labelledby="try-h">
+    <div class="try__glass reveal">
+      <img class="try-mark" src="/assets/eratosthenes-mark.svg" alt="Eratost" width="46" height="46">
+      <h1 class="section-title" id="try-h">Find the research gap around your question</h1>
+      <p class="try__sub">Your first map is free. No signup, no card.</p>
+      <form class="try__form" action="https://eratost.scicoagent.com/search.html" method="get" role="search" autocomplete="off">
+        <input type="hidden" name="guest" value="1">
+        <label class="vh" for="try-q">Your research question or hypothesis</label>
+        <input class="try__input" id="try-q" name="q" type="search" required minlength="3" maxlength="300" enterkeyhint="go"
+               placeholder="e.g. Can flow matching speed up rare event sampling?" spellcheck="false">
+        <button class="try__go" type="submit">Map it free <span aria-hidden="true">&rarr;</span></button>
+      </form>
+      <div class="try__ex" aria-label="Example questions">
+        <button type="button">Microplastics in the human placenta</button>
+        <button type="button">LLM agents with long-term memory</button>
+        <button type="button">Rare event sampling for extreme climate events</button>
+      </div>
+      <p class="try__fine">One free map a day on each device &middot; sign in to save it and search more</p>
     </div>
-  </div>
-</header>
+  </section>
+
+  <!-- Showcase: the real Knowledge Landscape panel (map with all pins, topics and sub-areas) on one real search -->
+  <section id="showcase">
+    <div class="showcase-wrap reveal">
+      <h2 class="section-title">Map your knowledge gap</h2>
+      <p class="section-sub">One real search: the field as a map, its topics and sub-areas ranked, and the open gaps marked.</p>
+      <div class="kl-host" id="tryMap"></div>
+    </div>
+  </section>
+</div>
 
 <main>
-<section aria-label="How Eratost works">
-  <div class="wrap">
-    <h2 class="sec-h">Ask. Rank. Map.</h2>
-    <p class="sec-sub">From a question to the open gaps around it, in minutes instead of months of literature survey.</p>
-    <div class="steps">
-      <div class="step"><div class="n">01 &middot; ASK</div><h3>Type a hypothesis</h3><p>Describe your research question in plain language. Eratost expands it into an optimized academic search across the published and preprint literature.</p></div>
-      <div class="step"><div class="n">02 &middot; RANK</div><h3>Keep the closest work</h3><p>An AI relevance match keeps the papers that actually fit your intent, and lets you find the authors and principal investigators behind them.</p></div>
-      <div class="step"><div class="n">03 &middot; MAP</div><h3>See the gaps</h3><p>Every relevant paper is placed by its contribution: topics rise into hills, your question sits as a pin, and the low ground between topics is where little has been published, the open gaps.</p></div>
-    </div>
-  </div>
-</section>
-
 <section aria-label="Features">
   <div class="wrap">
-    <h2 class="sec-h">What Eratost gives you</h2>
+    <h2 class="sec-h">Every feature Eratost offers</h2>
     <div class="feat-grid">
       <div class="feat"><h3>Knowledge landscape</h3><p>The field drawn as a map: topics as hills, your question as a pin, and the research gaps as the empty ground between them.</p></div>
       <div class="feat"><h3>AI relevance match</h3><p>Papers ranked by how well they match your intent, not just keyword overlap, so the closest prior work rises to the top.</p></div>
-      <div class="feat"><h3>Research-Gap Graphs</h3><p>Each gap is labelled with its underlying hypothesis and backed by its nearest papers, with Impact scores, so you can confirm it yourself.</p></div>
+      <div class="feat"><h3>Mapping topics</h3><p>Every topic opens into its sub-areas, each backed by its own papers, so you can see exactly which work sits where in the field.</p></div>
       <div class="feat"><h3>Author &amp; PI finder</h3><p>See the authors and principal investigators behind the work closest to your question.</p></div>
-      <div class="feat"><h3>Deep search</h3><p>Go beyond a quick look with deeper passes over the literature when a question needs them.</p></div>
+      <div class="feat"><h3>Enhanced Search</h3><p>Go beyond a quick look with deeper passes over the literature when a question needs them.</p></div>
       <div class="feat"><h3>Saved sessions &amp; export</h3><p>Keep your searches and export citations to carry the results into your own workflow.</p></div>
     </div>
   </div>
@@ -199,13 +282,13 @@ footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); pad
     <h2>Map the gaps around your hypothesis.</h2>
     <p class="sec-sub">Free to start, no card needed. Your first maps are on us.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://eratost.scicoagent.com/#try">Try Eratost &rarr;</a>
+      <a class="btn btn-primary" href="#try">Map it free &rarr;</a>
       <a class="btn btn-ghost" href="/pricing.html">Pricing</a>
     </div>
   </div>
 </section>
 
-<section aria-label="Questions">
+<section id="faq" aria-label="Questions">
   <div class="wrap">
     <h2 class="sec-h">Questions</h2>
     <div class="faq-list">
@@ -234,6 +317,7 @@ footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); pad
 </footer>
 
 <script>
+/* Agents popover + example-chip fill + scroll reveal */
 (function(){
   var btn=document.getElementById('agentsBtn'), menu=document.getElementById('agentsMenu');
   if(btn&&menu){
@@ -242,6 +326,87 @@ footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); pad
     document.addEventListener('click', function(e){ if(!menu.contains(e.target)&&e.target!==btn) setM(false); });
     document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&!menu.hidden){ setM(false); btn.focus(); } });
   }
+  var q=document.getElementById('try-q');
+  if(q){ document.querySelectorAll('.try__ex button').forEach(function(b){ b.addEventListener('click', function(){ q.value=b.textContent; q.focus(); }); }); }
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('in-view'); }); }
+  else { var obs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in-view'); obs.unobserve(e.target); } }); }, {threshold:.12}); els.forEach(function(el){ obs.observe(el); }); }
+})();
+</script>
+<script src="/js/knowledge-landscape.js?v=20261223a"></script>
+<script>
+/* The real, full Knowledge Landscape panel on one real saved search (the app's own renderer + data):
+   the map with all pins, the ranked topic + sub-area list, and the gaps. Author pins are turned on and the
+   first topic is opened so its sub-areas show, matching the app view. Shares /assets/sample-landscape.json. */
+(function(){
+  var host = document.getElementById('tryMap'); if (!host) return;
+  fetch('/assets/sample-landscape.json').then(function(r){ return r.json(); }).then(function(d){
+    if (!window.KnowledgeLandscape) { host.style.display = 'none'; return; }
+    var details = d.papers || {};
+    var norm = function(t){ return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    try { localStorage.setItem('eratost_kl_authors', '0'); } catch (_) {}   // author pins off until ticked in the legend bar
+    var qText = d.query || '';
+    KnowledgeLandscape.render(host, d.topic_map, {
+      queryLabel: 'your query',
+      queryText: qText,
+      mode: 'old',
+      authorPins: d.author_pins || [],
+      lookup: function(p){ return details[norm(p && p.title)]; }
+    });
+    /* open a Gap by default (fall back to the first row) so its detail shows */
+    var rows = [].slice.call(host.querySelectorAll('.kl-row'));
+    var target = rows.filter(function(r){ return /(^|\s)Gap:/.test(r.textContent); })[0] || rows[0];
+    var tBtn = target && target.querySelector('button'); if (tBtn) tBtn.click();
+    setTimeout(function(){
+      /* grab the density swatch, hide the renderer's own legend, and build ONE legend bar on top of the whole widget
+         (map + cards) holding every key; wire its author checkbox to the renderer's own pin toggle */
+      var legRow = host.querySelector('.kl-legend');
+      var steps = legRow && legRow.querySelector('.kl-steps');
+      var swHTML = steps ? steps.innerHTML : '';
+      if (legRow) legRow.style.display = 'none';
+      var mapEl = host.querySelector('.kl-map'), svg = mapEl && mapEl.querySelector('svg');
+      if (!mapEl || !svg) return;
+      var pinPath = 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z';
+      var legbar = document.createElement('div'); legbar.className = 'kl-legbar';
+      legbar.innerHTML =
+        '<div class="cell den"><b>Knowledge density</b><span class="sw">' + swHTML + '</span><span class="ends"><span>low</span><span>high</span></span></div>' +
+        '<div class="cell"><svg class="qpin" viewBox="0 0 24 24" aria-hidden="true"><path fill="#c9302a" d="' + pinPath + '"/></svg><span><b>query</b> <span class="qtext"></span></span></div>' +
+        '<div class="cell"><i class="dot"></i><span>papers</span></div>' +
+        '<div class="cell"><label><input type="checkbox" class="aupin-chk"><svg class="aupin" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3b5b92" d="' + pinPath + '"/></svg><span>author pins</span></label></div>';
+      legbar.querySelector('.qtext').textContent = qText ? '\u201C' + qText + '\u201D' : '';
+      if (host.parentNode) host.parentNode.insertBefore(legbar, host);
+      var myChk = legbar.querySelector('.aupin-chk'), nativeChk = host.querySelector('.kl-auchk');
+      if (myChk && nativeChk) {
+        myChk.checked = !!nativeChk.checked;
+        myChk.addEventListener('change', function(){
+          nativeChk.checked = myChk.checked; nativeChk.dispatchEvent(new Event('change', { bubbles: true }));
+          /* the renderer's toggle resets the view, so re-pin the Gap and re-place the labels */
+          setTimeout(function(){ if (tBtn && !host.querySelector('.kl-row.on')) tBtn.click(); placeLabels(); }, 30);
+        });
+      }
+      var ovl = document.createElement('div'); ovl.className = 'kl-ovl'; ovl.setAttribute('aria-hidden', 'true'); mapEl.appendChild(ovl);
+      function placeLabels(){
+        ovl.innerHTML = ''; var R = mapEl.getBoundingClientRect(); if (!R.width) return;
+        var grp = {};
+        svg.querySelectorAll('.kl-pt').forEach(function(p){
+          var c = p.getAttribute('data-c'); if (c == null || c === '-1') return;
+          var r = p.getBoundingClientRect();
+          (grp[c] = grp[c] || { n:0, x:0, top:1e9, col:p.getAttribute('fill') });
+          grp[c].n++; grp[c].x += r.left + r.width/2; grp[c].top = Math.min(grp[c].top, r.top);
+        });
+        Object.keys(grp).map(function(c){ return grp[c]; }).sort(function(a,b){ return b.n - a.n; }).slice(0, 3)
+          .sort(function(a,b){ return a.x/a.n - b.x/b.n; }).forEach(function(g, i){
+            var s = document.createElement('span'); s.className = 'tlab'; s.textContent = 'topic ' + 'ABC'[i]; s.style.color = g.col;
+            s.style.left = ((g.x/g.n - R.left) / R.width * 100).toFixed(2) + '%';
+            s.style.top = ((g.top - 8 - R.top) / R.height * 100).toFixed(2) + '%'; ovl.appendChild(s);
+          });
+      }
+      placeLabels();
+      if (window.ResizeObserver) { try { new ResizeObserver(placeLabels).observe(mapEl); } catch (_) {} }
+      addEventListener('resize', placeLabels);
+      setTimeout(placeLabels, 300); setTimeout(placeLabels, 900);
+    }, 90);
+  }).catch(function(){ host.style.display = 'none'; });
 })();
 </script>
 </body>
