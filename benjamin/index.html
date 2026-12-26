@@ -69,6 +69,8 @@ h1,h2,h3{font-family:var(--sc-mono); font-weight:400; -webkit-text-stroke:.6px c
 .nav-in{max-width:var(--sc-maxw); margin:0 auto; padding:11px 24px; display:flex; align-items:center; gap:18px}
 .brand{display:flex; align-items:center; gap:10px; font-family:var(--sc-mono); -webkit-text-stroke:.55px currentColor; font-size:18px; text-decoration:none; color:var(--sc-ink)}
 .brand-logo{height:28px; width:28px; border-radius:7px; display:block}
+.brand-logo.bmark{width:38px; height:auto; border-radius:0}
+.brand small{font-family:var(--sc-mono); -webkit-text-stroke:0; font-size:12.5px; letter-spacing:0; color:var(--sc-muted)}
 .nav-links{display:flex; gap:4px; margin-left:auto; align-items:center}
 .nav-item{font-family:var(--sc-mono); -webkit-text-stroke:.25px currentColor; font-size:14.5px; color:var(--sc-muted); text-decoration:none; background:none; border:0; cursor:pointer; padding:8px 12px; border-radius:8px}
 .nav-item:hover,.nav-item[aria-expanded="true"]{color:var(--sc-ink)}
@@ -150,7 +152,7 @@ footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); pad
 <body>
 <nav class="site-nav" aria-label="Main">
   <div class="nav-in">
-    <a class="brand" href="/" aria-label="SciCoagent home"><img class="brand-logo" src="/assets/scicopilot-logo.png" alt="" width="28" height="28">SciCoagent</a>
+    <a class="brand" href="/" aria-label="Benjamin by SciCoagent"><img class="brand-logo bmark" src="/assets/benjamin-mark.svg" alt="" width="38" height="15">Benjamin <small>by SciCoagent</small></a>
     <div class="nav-links">
       <div class="menu-wrap">
         <button id="agentsBtn" class="nav-item" aria-haspopup="true" aria-expanded="false" aria-controls="agentsMenu">Agents &#9662;</button>
@@ -175,9 +177,8 @@ footer{background:rgba(248,243,234,.9); border-top:1px solid var(--sc-rule); pad
 
 <header class="hero">
   <div class="wrap">
-    <img class="mark" src="/assets/benjamin-name.svg" alt="Benjamin" width="76" height="46">
     <p class="eyebrow">Scientific proofreading</p>
-    <h1>An AI proofreader that checks the science, not just grammar.</h1>
+    <h1>Proofread symbols, subscripts, units and notations in your research paper.</h1>
     <p class="lead">Benjamin reads your manuscript like a careful co-author, checking the science, your units, notation, inline math and equations, not just the grammar, before you submit. It returns tracked changes you accept or reject edit by edit, and never rewrites your science.</p>
     <a class="bj-drop" id="try" href="https://benjamin.scicoagent.com/index.html#signin">
       <span class="mi bj-drop__icon" aria-hidden="true">upload_file</span>
