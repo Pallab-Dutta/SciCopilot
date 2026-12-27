@@ -4,7 +4,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   {{ range where .Pages "Sitemap.Disable" "ne" true }}
-    {{- if and .Permalink (not (partial "product-home.html" .)) -}}
+    {{- /* Mirror head.html: thin taxonomy/term pages are noindex,follow (except the per-product
+         category hubs named after an agent), so keep them out of the sitemap too. A sitemap must
+         only list canonical, indexable URLs. */ -}}
+    {{- $noindex := false -}}
+    {{- if in (slice "taxonomy" "term" "taxonomyTerm") .Kind -}}
+      {{- $noindex = true -}}
+      {{- $pageTitle := .Title -}}
+      {{- if and (eq .Kind "term") (eq (.Data.Singular | default "") "category") -}}
+        {{- range $k, $v := site.Params.agents -}}{{- if eq $v.name $pageTitle -}}{{- $noindex = false -}}{{- end -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and .Permalink (not (partial "product-home.html" .)) (not $noindex) -}}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}
