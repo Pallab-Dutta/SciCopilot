@@ -38,7 +38,7 @@ He works in the formats scientists actually live in, so LaTeX, Word, plain text,
 
 There is a reason he is called Benjamin, and it is not an accident of a name generator.
 
-![Benjamin Franklin in his spectacles, printer and scientist.](BFranklin.png "Benjamin Franklin: printer, proofreader, scientist, and the man who invented bifocals.")
+![Benjamin Franklin in his spectacles, printer and scientist.](BFranklin.jpg "Benjamin Franklin: printer, proofreader, scientist, and the man who invented bifocals.")
 
 Long before he was a face on a banknote, Benjamin Franklin was a printer. He learned the trade at twelve, setting type by hand, letter by letter, backwards and upside down, catching the slips before a page ever reached the press. He stayed proud of it for the rest of his life. He signed himself "B. Franklin, Printer," and he wrote his own epitaph as if he were a book, one whose contents would appear again someday in a new edition, revised and corrected by the author. For Franklin, proofreading was not a chore he put up with. It was who he was.
 
