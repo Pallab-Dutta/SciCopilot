@@ -2,6 +2,7 @@
 title: "AI Declarations in Research Papers: LLM Auditing Framework"
 slug: standardizing-ai-declarations-in-research-papers-a-practical-framework-for-llm-a
 date: '2026-09-22T11:30:52+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: A practical framework for researchers to audit, document, and disclose LLM
   usage in scientific manuscripts while maintaining peer-review integrity.

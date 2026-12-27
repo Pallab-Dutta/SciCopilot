@@ -2,6 +2,7 @@
 title: "AI Proofreader for LaTeX: Checking Math & Spelling"
 slug: "ai-proofreader-for-latex"
 date: 2026-07-18
+lastmod: '2026-12-27'
 draft: false
 summary: "Generic grammar tools skip the math in your LaTeX. See what an AI proofreader built for scientists checks instead: your equations, units and notation."
 tags: ["LaTeX", "proofreading", "AI proofreader", "scientific-writing", "equations", "Overleaf", "Benjamin", "SciCoagent"]

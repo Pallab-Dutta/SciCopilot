@@ -2,6 +2,7 @@
 title: "Blinking Dyes in Super-Resolution Microscopy: Kinetics Guide"
 slug: spontaneously-blinking-dyes-for-super-resolution-microscopy-how-to-match-fluorop
 date: '2026-08-19T00:53:04+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: Learn how to match spontaneously blinking fluorophore kinetics to SMLM, SOFI,
   and live or fixed cell environments for optimal super-resolution microscopy.

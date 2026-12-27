@@ -2,6 +2,7 @@
 title: "Handling 'Revise Including Language Editing' on Time"
 slug: how-to-handle-revise-including-language-editing-without-missing-your-deadline
 date: '2026-10-24T00:09:39+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: Learn how to handle a revise including language editing journal decision
   without missing your tight submission deadline using systematic workflow separation.

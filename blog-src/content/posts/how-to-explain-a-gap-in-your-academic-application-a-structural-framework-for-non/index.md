@@ -2,6 +2,7 @@
 title: "How to Explain a Career Gap in Academic Applications"
 slug: how-to-explain-a-gap-in-your-academic-application-a-structural-framework-for-non
 date: '2026-08-12T02:42:32+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: Learn how to frame educational gaps and non-linear career paths in academic
   applications using a structured, risk-mitigated narrative framework.

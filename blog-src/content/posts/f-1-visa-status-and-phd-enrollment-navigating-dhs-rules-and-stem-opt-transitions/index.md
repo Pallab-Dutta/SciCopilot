@@ -2,6 +2,7 @@
 title: "F-1 Visa and PhD Enrollment: DHS Rules & STEM OPT"
 slug: f-1-visa-status-and-phd-enrollment-navigating-dhs-rules-and-stem-opt-transitions
 date: '2026-08-08T09:37:40+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: Learn how SEVIS rules, the 5-month transfer window, and STEM OPT authorization
   impact your F-1 visa status when planning PhD enrollment.

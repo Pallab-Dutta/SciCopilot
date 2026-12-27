@@ -2,6 +2,7 @@
 title: "Why AI Detectors Flag Scientific Writing: False Positives"
 slug: why-ai-detectors-flag-human-written-scientific-writing-the-mechanics-of-false-po
 date: '2026-08-21T08:38:02+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: Discover why AI detectors flag human written scientific writing, how perplexity
   and burstiness work, and why clear academic prose triggers false positives.

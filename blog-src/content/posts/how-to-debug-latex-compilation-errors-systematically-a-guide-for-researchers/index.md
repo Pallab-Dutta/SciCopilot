@@ -2,6 +2,7 @@
 title: "How to Debug LaTeX Compilation Errors Systematically"
 slug: how-to-debug-latex-compilation-errors-systematically-a-guide-for-researchers
 date: '2026-08-20T08:00:54+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: Learn how to systematically debug cryptic LaTeX compilation errors using
   engine expansion mechanics, and discover why silent compilation successes can pose

@@ -2,6 +2,7 @@
 title: "Vestibular Agnosia in Older Adults: Sway vs. Fall Risk"
 slug: vestibular-agnosia-older-adults-impaired
 date: '2026-10-28T21:29:37+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: A detailed look at a 2026 study examining vestibular agnosia in older adults,
   exploring how impaired self-motion perception affects balance and fall risk.

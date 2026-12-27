@@ -2,6 +2,7 @@
 title: "AI-Driven Research Without Losing Methodological Rigor"
 slug: how-to-transition-to-ai-driven-research-without-abandoning-methodological-rigor
 date: '2026-09-04T08:52:01+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: Struggling to publish qualitative research in Scopus-indexed journals? Learn
   how to transition to AI-driven research without sacrificing qualitative rigor.

@@ -2,6 +2,7 @@
 title: "Answering Unclear Conference Questions: Researcher Guide"
 slug: handle-questions-not-understand-during-conference
 date: '2026-12-03T22:02:56+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: Learn practical scripts and professional strategies for non-native English
   presenters handling unclear questions during academic conference Q and A sessions.

@@ -2,6 +2,7 @@
 title: "Reclaiming Your PhD Timeline: Thesis Recovery Guide"
 slug: how-to-reclaim-your-phd-timeline-a-diagnostic-framework-for-thesis-recovery
 date: '2026-08-13T01:45:00+05:30'
+lastmod: '2026-12-27'
 draft: false
 summary: A practical diagnostic guide for late-stage PhD students to resolve timeline
   delays, audit thesis scope, manage burnout, and meet submission deadlines.
