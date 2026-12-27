@@ -1,5 +1,5 @@
 ---
-title: How to Transition to AI-Driven Research Without Abandoning Methodological Rigor
+title: "AI-Driven Research Without Losing Methodological Rigor"
 slug: how-to-transition-to-ai-driven-research-without-abandoning-methodological-rigor
 date: '2026-09-04T08:52:01+05:30'
 draft: false

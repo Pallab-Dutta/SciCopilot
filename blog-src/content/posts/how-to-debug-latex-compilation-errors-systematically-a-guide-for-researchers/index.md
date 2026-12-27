@@ -1,5 +1,5 @@
 ---
-title: 'How to Debug LaTeX Compilation Errors Systematically: A Guide for Researchers'
+title: "How to Debug LaTeX Compilation Errors Systematically"
 slug: how-to-debug-latex-compilation-errors-systematically-a-guide-for-researchers
 date: '2026-08-20T08:00:54+05:30'
 draft: false

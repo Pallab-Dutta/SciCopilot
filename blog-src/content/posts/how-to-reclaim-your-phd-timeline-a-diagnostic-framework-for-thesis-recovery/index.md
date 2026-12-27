@@ -1,5 +1,5 @@
 ---
-title: 'How to Reclaim Your PhD Timeline: A Diagnostic Framework for Thesis Recovery'
+title: "Reclaiming Your PhD Timeline: Thesis Recovery Guide"
 slug: how-to-reclaim-your-phd-timeline-a-diagnostic-framework-for-thesis-recovery
 date: '2026-08-13T01:45:00+05:30'
 draft: false

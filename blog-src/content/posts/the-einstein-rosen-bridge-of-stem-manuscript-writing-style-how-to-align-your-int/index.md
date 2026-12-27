@@ -1,6 +1,5 @@
 ---
-title: 'The Wormhole of STEM Manuscript Writing Style: How to Align Your Intro and
-  Conclusion'
+title: "Aligning Intro and Conclusion in STEM Manuscripts"
 slug: the-einstein-rosen-bridge-of-stem-manuscript-writing-style-how-to-align-your-int
 date: '2026-09-11T17:57:20+05:30'
 draft: false

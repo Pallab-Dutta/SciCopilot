@@ -1,5 +1,5 @@
 ---
-title: "Epigenetic Reprogramming: What if you could restore your age from a backup?"
+title: "Epigenetic Reprogramming: Restoring Age From a Backup?"
 slug: "epigenetic-reprogramming"
 date: 2026-07-17
 draft: false

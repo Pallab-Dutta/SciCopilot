@@ -1,6 +1,5 @@
 ---
-title: 'Vestibular Agnosia in Older Adults: Impaired Perception Correlates with Sway
-  but Not Fall Risk'
+title: "Vestibular Agnosia in Older Adults: Sway vs. Fall Risk"
 slug: vestibular-agnosia-older-adults-impaired
 date: '2026-10-28T21:29:37+05:30'
 draft: false

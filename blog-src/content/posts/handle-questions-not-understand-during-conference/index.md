@@ -1,5 +1,5 @@
 ---
-title: How to handle questions you do not understand during a conference presentation
+title: "Answering Unclear Conference Questions: Researcher Guide"
 slug: handle-questions-not-understand-during-conference
 date: '2026-12-03T22:02:56+05:30'
 draft: false

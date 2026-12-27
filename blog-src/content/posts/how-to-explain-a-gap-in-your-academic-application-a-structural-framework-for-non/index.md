@@ -1,6 +1,5 @@
 ---
-title: 'How to Explain a Gap in Your Academic Application: A Structural Framework
-  for Non-Linear Career Paths'
+title: "How to Explain a Career Gap in Academic Applications"
 slug: how-to-explain-a-gap-in-your-academic-application-a-structural-framework-for-non
 date: '2026-08-12T02:42:32+05:30'
 draft: false

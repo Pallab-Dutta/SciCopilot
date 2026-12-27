@@ -1,5 +1,5 @@
 ---
-title: 'F-1 Visa Status and PhD Enrollment: Navigating DHS Rules and STEM OPT Transitions'
+title: "F-1 Visa and PhD Enrollment: DHS Rules & STEM OPT"
 slug: f-1-visa-status-and-phd-enrollment-navigating-dhs-rules-and-stem-opt-transitions
 date: '2026-08-08T09:37:40+05:30'
 draft: false

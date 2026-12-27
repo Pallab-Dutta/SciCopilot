@@ -1,5 +1,5 @@
 ---
-title: "AI Proofreader for LaTeX Documents: proofread the math, not just the spelling"
+title: "AI Proofreader for LaTeX: Checking Math & Spelling"
 slug: "ai-proofreader-for-latex"
 date: 2026-07-18
 draft: false

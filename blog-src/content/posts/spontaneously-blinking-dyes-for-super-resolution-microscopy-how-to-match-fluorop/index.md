@@ -1,6 +1,5 @@
 ---
-title: 'Spontaneously Blinking Dyes for Super-Resolution Microscopy: How to Match
-  Fluorophore Kinetics to Imaging Modalities'
+title: "Blinking Dyes in Super-Resolution Microscopy: Kinetics Guide"
 slug: spontaneously-blinking-dyes-for-super-resolution-microscopy-how-to-match-fluorop
 date: '2026-08-19T00:53:04+05:30'
 draft: false

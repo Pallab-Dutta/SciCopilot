@@ -1,6 +1,5 @@
 ---
-title: 'Standardizing AI Declarations in Research Papers: A Practical Framework for
-  LLM Auditing and Authorship'
+title: "AI Declarations in Research Papers: LLM Auditing Framework"
 slug: standardizing-ai-declarations-in-research-papers-a-practical-framework-for-llm-a
 date: '2026-09-22T11:30:52+05:30'
 draft: false

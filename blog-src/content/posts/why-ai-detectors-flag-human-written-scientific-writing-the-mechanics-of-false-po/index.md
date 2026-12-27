@@ -1,6 +1,5 @@
 ---
-title: 'Why AI Detectors Flag Human Written Scientific Writing: The Mechanics of False
-  Positives'
+title: "Why AI Detectors Flag Scientific Writing: False Positives"
 slug: why-ai-detectors-flag-human-written-scientific-writing-the-mechanics-of-false-po
 date: '2026-08-21T08:38:02+05:30'
 draft: false
