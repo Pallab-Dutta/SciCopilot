@@ -3,21 +3,12 @@
 <title>{{ if .IsHome }}{{ site.Title }}{{ else if .IsPage }}{{ .Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
 {{ with .Params.tags }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
-{{/* Crawl budget: tag/category list and single-term pages carry no unique content, so keep them out
-     of the index while still letting link equity flow to posts (follow). Clears the GSC "crawled -
-     currently not indexed" (tags) and "duplicate, Google chose different canonical" (categories)
-     buckets, and frees crawl for the posts that matter. */}}
-{{- if in (slice "taxonomy" "term" "taxonomyTerm") .Kind }}
-  {{- /* Keep thin tag/category term pages out of the index, EXCEPT the per-product category hubs
-       (a category term whose title is an agent name, e.g. Benjamin / Eratost) — those are the
-       product tag views and are allowed to index. */ -}}
-  {{- $isProductHub := false -}}
-  {{- if and (eq .Kind "term") (eq (.Data.Singular | default "") "category") -}}
-    {{- range $k, $v := site.Params.agents -}}{{- if eq $v.name $.Title -}}{{- $isProductHub = true -}}{{- end -}}{{- end -}}
-  {{- end -}}
-  {{- if not $isProductHub }}
+{{/* The /blog/posts/ section list duplicates the blog home (/blog/), which is the canonical post
+     listing, so keep it out of the index (follow, so link equity still flows to the posts).
+     Taxonomy pages (categories/tags/tools) are not generated at all — see disableKinds in
+     hugo.toml — so there is nothing else thin to exclude here. */}}
+{{- if and (eq .Kind "section") (eq .Section "posts") }}
 <meta name="robots" content="noindex,follow">
-  {{- end }}
 {{- end }}
 
 {{/* Open Graph / Twitter card for rich link previews (X, LinkedIn, iMessage, Slack…) */}}

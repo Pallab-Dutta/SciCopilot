@@ -10,6 +10,12 @@ title = "SciCoagent Blog"
 enableRobotsTXT = true
 enableEmoji = true
 
+# Do not generate taxonomy pages (/blog/categories/, /blog/tags/, /blog/tools/). Posts still carry
+# `categories`/`tags` in front matter — single.html shows them as plain-text labels, and the
+# [related] block below still uses them to pick "Keep reading" links — but no thin term pages are
+# produced for crawlers to index.
+disableKinds = ["taxonomy", "term"]
+
 [params]
   description = "Field notes on scientific writing, proofreading, and the SciTypos that hide in plain sight."
   homeURL   = "/"                                 # SciCoagent landing (site root)
@@ -47,6 +53,23 @@ enableEmoji = true
   tag = "tags"
   category = "categories"
   tool = "tools"                 # per-tool blog filtering, e.g. /blog/tools/proofread/
+
+# Related posts power the "Keep reading" block on every post (layouts/_default/single.html).
+# includeNewer = true is deliberate: it lets older posts link to the newest ones, so Google can
+# reach recently published posts through the internal-link graph instead of waiting on crawl budget.
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 70
+  [[related.indices]]
+    name = "date"
+    weight = 10
 
 [markup]
   # Allow raw HTML in posts (inline SVG figures, the brand wordmark, etc.)
