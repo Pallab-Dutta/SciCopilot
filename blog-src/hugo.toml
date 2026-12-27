@@ -16,6 +16,11 @@ enableEmoji = true
 # produced for crawlers to index.
 disableKinds = ["taxonomy", "term"]
 
+# Google Analytics 4. Hugo's internal template emits gtag.js for this ID on production builds only
+# (it is skipped under `hugo server`), so local previews never pollute the stats.
+[services.googleAnalytics]
+  ID = "G-6DGC5918YJ"
+
 [params]
   description = "Field notes on scientific writing, proofreading, and the SciTypos that hide in plain sight."
   homeURL   = "/"                                 # SciCoagent landing (site root)
