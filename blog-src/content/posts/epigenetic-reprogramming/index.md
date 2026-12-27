@@ -1,4 +1,5 @@
 ---
+description: 'Can you restore your age from a backup? The real science behind epigenetic reprogramming, the $3B bet, and why the hype runs ahead of the evidence.'
 title: "Epigenetic Reprogramming: Restoring Age From a Backup?"
 slug: "epigenetic-reprogramming"
 date: 2026-07-17

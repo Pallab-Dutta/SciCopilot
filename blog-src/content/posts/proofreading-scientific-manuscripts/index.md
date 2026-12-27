@@ -6,10 +6,7 @@ draft: false
 summary: What proofreading scientific manuscripts means, a full checklist of what
   to catch, a step-by-step pass, and where automated tools genuinely help before you
   submit.
-description: A practical guide to proofreading scientific manuscripts, covering the
-  difference from copyediting, a complete checklist (units, notation, equations, references,
-  figures), a step-by-step process, and an honest look at manual versus AI-assisted
-  proofreading.
+description: 'A practical guide to proofreading scientific manuscripts: how it differs from copyediting, a full checklist, and an honest look at manual vs AI proofreading.'
 keywords:
 - proofreading scientific manuscripts
 - scientific manuscript proofreading

@@ -1,4 +1,5 @@
 ---
+description: 'Is neuroscience cracking consciousness? Three claims get told as one: what we can detect, what got called pseudoscience, and the question that hasn''t moved.'
 title: "The Hard Problem of Consciousness: what is subjective experience?"
 slug: "hard-problem-consciousness"
 date: 2026-07-18

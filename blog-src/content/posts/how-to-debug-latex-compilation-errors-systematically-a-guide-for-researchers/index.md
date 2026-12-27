@@ -7,9 +7,7 @@ draft: false
 summary: Learn how to systematically debug cryptic LaTeX compilation errors using
   engine expansion mechanics, and discover why silent compilation successes can pose
   a greater risk to math semantics.
-description: Learn how to systematically debug cryptic LaTeX compilation errors using
-  engine expansion mechanics, and discover why silent compilation successes can pose
-  a greater risk to math semantics.
+description: 'Systematically debug cryptic LaTeX compilation errors using engine expansion mechanics, and why a silent successful build can be riskier than a failed one.'
 keywords:
 - debug LaTeX compilation errors
 - LaTeX compiler crash

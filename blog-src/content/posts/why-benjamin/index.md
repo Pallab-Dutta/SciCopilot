@@ -1,4 +1,5 @@
 ---
+description: 'Every tool said the manuscript was clean; three weeks later a reviewer circled Equation 7. So we built a proofreader that reads the science, not the spelling.'
 title: "Why Benjamin? A new proofreader for scientists"
 slug: "why-benjamin"
 date: 2026-07-12

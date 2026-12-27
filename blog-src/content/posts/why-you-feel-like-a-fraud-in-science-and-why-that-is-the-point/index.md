@@ -5,9 +5,7 @@ date: '2026-09-07T08:42:34+05:30'
 draft: false
 summary: Feeling like an imposter in graduate school is not a personal defect. Discover
   why cognitive uncertainty is the mechanical signature of frontier scientific research.
-description: Feeling like an imposter in graduate school is not a personal defect.
-  Discover why cognitive uncertainty is the mechanical signature of frontier scientific
-  research.
+description: 'Impostor feelings in grad school aren''t a personal defect. Why cognitive uncertainty is the mechanical signature of real frontier research.'
 keywords:
 - feel like a fraud in science
 - imposter syndrome phd

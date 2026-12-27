@@ -1,4 +1,5 @@
 ---
+description: 'How a tiny, invisible error slipped past peer review in a highly cited paper and created a universe that destroys itself. We built the tool to catch it.'
 title: "One flipped equation, and the Universe Eats Itself"
 slug: "the-universe-eats-itself"
 aliases: ["/posts/one-runaway-fraction-bar/"]

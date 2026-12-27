@@ -22,7 +22,7 @@ disableKinds = ["taxonomy", "term"]
   ID = "G-6DGC5918YJ"
 
 [params]
-  description = "Field notes on scientific writing, proofreading, and the SciTypos that hide in plain sight."
+  description = "Notes from a PhD journey; Suggestions from discovering research gap, to proofreading 200 page thesis while enjoying your academic life."
   homeURL   = "/"                                 # SciCoagent landing (site root)
   agentsURL = "/agents.html"                      # the Agents / tools hub
   appURL    = "https://benjamin.scicoagent.com/app.html?try=1"   # Benjamin app (post CTA); ?try=1 starts sign-in when logged out, not the home page

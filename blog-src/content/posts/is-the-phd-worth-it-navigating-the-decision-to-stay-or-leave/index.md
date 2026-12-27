@@ -9,9 +9,7 @@ summary: 'Academic life is often framed as a calling, yet for many mid-career Ph
   scientific discovery and the structural pressures of the lab leads many to
   reconsider the value of their path, and to ask whether leaving is really a
   departure from science at all.'
-description: Navigating the decision to stay in academia or leave is a common struggle.
-  Learn how to evaluate your career path by separating systemic pressures from your
-  own skills.
+description: 'Deciding whether to stay in academia or leave? Evaluate your path by separating systemic pressures from your own skills, goals, and real options.'
 keywords:
 - PhD career advice
 - academic burnout

@@ -1,4 +1,5 @@
 ---
+description: 'Does life run on quantum physics? Photosynthesis, bird navigation, warm-cell weirdness: which of the three famous examples hold up, and which don''t.'
 title: "Quantum Biology: does life run on the quantum realm?"
 slug: "quantum-biology"
 date: 2026-07-16

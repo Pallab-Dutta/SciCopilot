@@ -1,4 +1,5 @@
 ---
+description: 'JWST''s impossible galaxies and the clashing expansion rates: is the standard model breaking? Which crisis is already dead, and which may rewrite the textbook.'
 title: "The Cosmology Crisis: is our standard model of the universe breaking?"
 slug: "cosmology-crisis"
 date: 2026-07-15

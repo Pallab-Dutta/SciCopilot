@@ -1,4 +1,5 @@
 ---
+description: 'Is life inevitable or a fluke? Three discoveries get told as one story: what chemistry really shows about how dead matter first became alive. A 5-min read.'
 title: "The Origin of Life: is it written into physics?"
 slug: "origin-of-life-inevitable"
 date: 2026-07-27
