@@ -50,7 +50,7 @@
      product landing page (gated on front-matter `product` / `faq`); BreadcrumbList on
      every interior page. Adds structured data without touching any existing tag above. */}}
 {{- $siteRoot := "https://scicoagent.com" -}}
-{{- $logo := printf "%s/assets/scicopilot-logo.png" $siteRoot -}}
+{{- $logo := printf "%s/assets/favicon-192x192.png" $siteRoot -}}
 {{- $publisher := dict "@type" "Organization" "name" "SciCoagent" "url" $siteRoot "logo" (dict "@type" "ImageObject" "url" $logo) -}}
 {{- if .IsHome -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Organization" "name" "SciCoagent" "url" $siteRoot "description" site.Params.description "logo" $logo | jsonify | safeJS }}</script>
