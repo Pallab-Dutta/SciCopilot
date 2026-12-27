@@ -4,20 +4,20 @@
 
 ## Coagents
 
-- **Eratost** (https://eratost.scicoagent.com; formerly SciCo-search, logo "Eratosthenes"): finds the research gap around your question using AI. You type a research question or hypothesis; it searches published and preprint literature (OpenAlex, arXiv), keeps the papers close to your question, and draws a knowledge landscape: topics as hills of papers, your question as a pin, and the open gaps as named low ground between topics, each with the papers nearest it. Tagline: "A GPS for scientific discovery". It also surfaces the labs and authors working nearest your question.
+- **Eratost** (product page https://scicoagent.com/eratost/ ; live app https://eratost.scicoagent.com ; formerly SciCo-search, logo "Eratosthenes"): finds the research gap around your question using AI. You type a research question or hypothesis; it searches published and preprint literature (OpenAlex, arXiv), keeps the papers close to your question, and draws a knowledge landscape: topics as hills of papers, your question as a pin, and the open gaps as named low ground between topics, each with the papers nearest it. Tagline: "A GPS for scientific discovery". It also surfaces the labs and authors working nearest your question.
 - **SciCoauthor**: context-aware help with the manuscript itself. Includes Benjamin, an AI proofreader that goes beyond spell-check, plus an aRAG assistant that turns your published papers into thesis-ready chapters.
 - **SciCo-work** (ideation stage): an AI scientist coworker to think and build research alongside you. Currently taking shape.
 
 ## Benjamin, the proofreader
 
-Benjamin (https://benjamin.scicoagent.com) is the live flagship coagent. It reads LaTeX, Word, plain-text/Markdown, and RTF manuscripts like a meticulous co-author, catching the unit, notation, sign, and equation errors general spell-checkers miss, and returns a full tracked-changes review you accept or reject edit by edit. It never rewrites your science. Full detail, including formats and pricing tiers, is at https://benjamin.scicoagent.com/llms.txt.
+Benjamin (product page https://scicoagent.com/benjamin/ ; live app https://benjamin.scicoagent.com) is the live flagship coagent. It reads LaTeX, Word, plain-text/Markdown, and RTF manuscripts like a meticulous co-author, catching the unit, notation, sign, and equation errors general spell-checkers miss, and returns a full tracked-changes review you accept or reject edit by edit. It never rewrites your science. Full detail, including formats and pricing tiers, is at https://benjamin.scicoagent.com/llms.txt.
 
 ## Key pages
 
 - [Home](https://scicoagent.com/): what SciCoagent is, a live sample of an Eratost knowledge landscape (one real search, its papers, topics and gap), Benjamin, and an FAQ.
 - [Agents](https://scicoagent.com/agents.html): open any coagent.
-- [Benjamin](https://benjamin.scicoagent.com/): the live AI proofreader (has its own llms.txt).
-- [Eratost](https://eratost.scicoagent.com): research gap discovery (find the research gap around your question using AI).
+- [Benjamin](https://scicoagent.com/benjamin/): AI proofreader for research papers, proofread the science (units, notation, equations), not just the grammar. Live app: https://benjamin.scicoagent.com/ (has its own llms.txt).
+- [Eratost](https://scicoagent.com/eratost/): find the research gap around your question using AI. Live app: https://eratost.scicoagent.com/.
 - [Blog](https://scicoagent.com/blog/): guides on academic writing and proofreading, plus science explainers written for any-discipline researchers.
 
 ## FAQ (from the home page)
@@ -33,7 +33,7 @@ Benjamin (https://benjamin.scicoagent.com) is the live flagship coagent. It read
 - [AI Proofreader for LaTeX Documents: proofread the math, not just the spelling](https://scicoagent.com/blog/posts/ai-proofreader-for-latex/)
 - [How to Proofread a LaTeX Paper Without Breaking Your Equations](https://scicoagent.com/blog/posts/proofread-latex-without-breaking-equations/)
 - [The Best LaTeX Proofreader in 2026: Benjamin vs Trinka vs SciSpace](https://scicoagent.com/blog/posts/best-latex-proofreader-comparison/)
-- [How to convert published research papers into a thesis](https://scicoagent.com/blog/posts/thesis-from-papers/)
+- [How to Proofread a 200 Page Thesis in One Weekend](https://scicoagent.com/blog/posts/proofread-200-page-thesis-one-weekend/)
 - [Is the PhD Worth It? Navigating the Decision to Stay or Leave](https://scicoagent.com/blog/posts/is-the-phd-worth-it-navigating-the-decision-to-stay-or-leave/)
 
 ## Blog: science explainers
