@@ -61,6 +61,25 @@
   </section>
   {{ end }}
 
+  {{/* Related posts: dense internal links so readers (and crawlers) reach beyond the newest posts.
+       Related by shared tags/categories (see [related] in hugo.toml); union with recent posts as a
+       fallback so there is ALWAYS a set of links. The current post is excluded. This is the on-site
+       half of fixing "discovered, not indexed": it gives Google crawl paths into the long tail. */}}
+  {{ $self := . }}
+  {{ $rel := site.RegularPages.Related $self }}
+  {{ $recent := where (where site.RegularPages "Section" "posts") "Permalink" "!=" $self.Permalink }}
+  {{ $rel = union $rel $recent | first 3 }}
+  {{ with $rel }}
+  <nav class="post-related" aria-label="Related posts">
+    <h2>Keep reading</h2>
+    <ul>
+      {{ range . }}
+      <li><a href="{{ .RelPermalink }}"><span class="post-related__title">{{ .Title }}</span>{{ with .Params.summary }}<span class="post-related__deck">{{ . }}</span>{{ end }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+  {{ end }}
+
   <aside class="post-cta">
     <p>{{ $ctaLine }}</p>
     <a class="btn btn--primary btn--lg" href="{{ $ctaURL }}">{{ $ctaText }}</a>
