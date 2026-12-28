@@ -16,10 +16,8 @@ enableEmoji = true
 # produced for crawlers to index.
 disableKinds = ["taxonomy", "term"]
 
-# Google Analytics 4. Hugo's internal template emits gtag.js for this ID on production builds only
-# (it is skipped under `hugo server`), so local previews never pollute the stats.
-[services.googleAnalytics]
-  ID = "G-6DGC5918YJ"
+# Google Analytics + Clarity load from /assets/consent.js (see layouts/partials/head.html), and only
+# after the visitor accepts. Do not set services.googleAnalytics: it would bypass the consent choice.
 
 [params]
   description = "Notes from a PhD journey; Suggestions from discovering research gap, to proofreading 200 page thesis while enjoying your academic life."

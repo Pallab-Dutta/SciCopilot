@@ -125,19 +125,8 @@
             margin-top: 40px;
         }
     </style>
-<!-- ── Microsoft Clarity ────────────────────────────────────────────────────
-     Session recordings + heatmaps for scicoagent.com. The project ID is the last
-     argument below; get it from clarity.microsoft.com -> Settings -> Overview.
-     Until a real ID replaces the placeholder the guard returns early, so the
-     page makes no request to clarity.ms. -->
-<script>
-(function (c, l, a, r, i, t, y) {
-  if (!i || i.indexOf("PASTE_") === 0) return;   // no project ID pasted in yet
-  c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-  t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-  y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-})(window, document, "clarity", "script", "y4ox7zdq3e");
-</script>
+<!-- Cookie choice + analytics (GA4, Clarity): SciCopilot repo, assets/consent.js -->
+<script async src="https://scicoagent.com/assets/consent.js" data-clarity="y4ox7zdq3e"></script>
 </head>
 <body>
     <div class="privacy-container">
@@ -191,6 +180,7 @@
 
         <footer class="privacy-footer">
             SciCo-Search &copy; 2026 | Built by Researchers for Researchers.
+            <p><a href="/privacy/">Current privacy policy</a></p>
         </footer>
     </div>
 </body>
