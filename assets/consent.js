@@ -83,19 +83,22 @@
     close();
   }
   function close() {
-    if (box) { box.remove(); box = null; }
+    if (box) { box.remove(); box = null; document.documentElement.classList.remove("sc-consent-open"); }
     if (opener && opener.focus) opener.focus();
     opener = null;
   }
 
-  var CSS = "#sc-consent{position:fixed;left:16px;bottom:16px;z-index:2147483000;box-sizing:border-box;width:380px;" +
-    "max-width:calc(100vw - 32px);padding:18px 20px;background:#fffdf8;color:#2c2416;border:1px solid #d9c9a6;" +
-    "border-radius:12px;box-shadow:0 8px 30px rgba(44,36,22,.22);font:400 15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left}" +
-    "#sc-consent p{margin:0 0 14px;font:inherit;color:inherit}#sc-consent a{color:#3e5c85;text-decoration:underline}" +
-    "#sc-consent div{display:flex;gap:10px}" +
-    "#sc-consent button{flex:1;min-height:44px;margin:0;padding:8px 12px;border:1px solid #2c2416;border-radius:8px;" +
-    "background:#2c2416;color:#fffdf8;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer}" +
+  var CSS = "#sc-consent{position:fixed;left:12px;bottom:12px;z-index:2147483000;box-sizing:border-box;width:290px;" +
+    "max-width:calc(100vw - 24px);padding:11px 13px;background:#fffdf8;color:#2c2416;border:1px solid #d9c9a6;" +
+    "border-radius:10px;box-shadow:0 6px 22px rgba(44,36,22,.2);font:400 13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left}" +
+    "#sc-consent p{margin:0 0 9px;font:inherit;color:inherit}#sc-consent a{color:#3e5c85;text-decoration:underline}" +
+    "#sc-consent div{display:flex;gap:8px}" +
+    "#sc-consent button{flex:1;min-height:32px;margin:0;padding:5px 10px;border:1px solid #2c2416;border-radius:7px;" +
+    "background:#2c2416;color:#fffdf8;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer}" +
     "#sc-consent button:hover{background:#4a3f2a}#sc-consent button:focus-visible{outline:3px solid #5576a6;outline-offset:2px}" +
+    // Phones: a full-width strip with finger-sized buttons; Eratost's "Scroll" hint moves up above it.
+    "@media(max-width:760px){#sc-consent{width:calc(100vw - 24px)}#sc-consent button{min-height:40px}" +
+    "html.sc-consent-open .scrollcue{bottom:calc(var(--sc-consent-h,120px) + 24px)}}" +
     "@media print{#sc-consent{display:none}}";
 
   function open(from) {
@@ -108,8 +111,7 @@
     box.id = "sc-consent";
     box.setAttribute("aria-label", "Cookie choice");
     // Same button style for both answers on purpose: declining must be as easy as accepting.
-    box.innerHTML = '<p>May we use analytics cookies to see which pages help and where people get stuck? ' +
-      'We use Google Analytics and Microsoft Clarity, never for ads. ' +
+    box.innerHTML = '<p>May we use analytics cookies (Google Analytics, Microsoft Clarity) to improve the site? Never for ads. ' +
       '<a href="https://scicoagent.com/privacy/#cookies">Details</a></p>' +
       '<div><button type="button" data-v="denied">Decline</button><button type="button" data-v="granted">Accept</button></div>';
     box.addEventListener("click", function (e) {
@@ -117,6 +119,8 @@
       if (v) choose(v);
     });
     document.body.appendChild(box);
+    document.documentElement.style.setProperty("--sc-consent-h", box.offsetHeight + "px");
+    document.documentElement.classList.add("sc-consent-open");
     if (from) box.querySelector("button").focus();                // only when the visitor asked for it
   }
 
