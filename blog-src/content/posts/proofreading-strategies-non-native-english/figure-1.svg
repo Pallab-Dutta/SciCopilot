@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Flowchart of preprint archiving and review workflow illustrating intellectual property safeguard">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f6f8fc; stroke: #cbd5e0; stroke-width: 1.5; rx: 8; }
+      .accent-box { fill: #ebf2ff; stroke: #2f6fed; stroke-width: 2; rx: 8; }
+      .text-title { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 15px; font-weight: 600; fill: #1a202c; text-anchor: middle; }
+      .text-body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; fill: #4a5568; text-anchor: middle; }
+      .text-accent { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; font-weight: 600; fill: #2f6fed; text-anchor: middle; }
+      .arrow { fill: none; stroke: #2f6fed; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-neutral { fill: none; stroke: #a0aec0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2f6fed" />
+    </marker>
+    <marker id="arrowhead-neutral" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#a0aec0" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="380" class="bg" />
+
+  <!-- Diagram Title / Header -->
+  <text x="410" y="45" class="text-title" style="font-size: 18px;">Preprint Archiving &amp; Intellectual Property Safeguard</text>
+
+  <!-- Step 1: Working Draft -->
+  <g transform="translate(40, 120)">
+    <rect x="0" y="0" width="150" height="100" class="box" />
+    <text x="75" y="40" class="text-title">Working Draft</text>
+    <text x="75" y="65" class="text-body">Complete initial</text>
+    <text x="75" y="81" class="text-body">manuscript</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M 190 170 L 250 170" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Step 2: Preprint Archive (Key Step) -->
+  <g transform="translate(250, 105)">
+    <rect x="0" y="0" width="170" height="130" class="accent-box" />
+    <text x="85" y="35" class="text-accent" style="font-size: 14px;">Preprint Server</text>
+    <text x="85" y="60" class="text-title">arXiv / Zenodo</text>
+    <text x="85" y="90" class="text-body">Date-stamped</text>
+    <text x="85" y="106" class="text-body">public record [1]</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M 420 170 L 480 170" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Step 3: Priority Established (Split outcome or parallel paths) -->
+  <g transform="translate(480, 120)">
+    <rect x="0" y="0" width="150" height="100" class="box" />
+    <text x="75" y="40" class="text-title">Priority Secured</text>
+    <text x="75" y="65" class="text-body">Legal &amp; academic</text>
+    <text x="75" y="81" class="text-body">ip protected</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <path d="M 630 170 L 690 170" class="arrow-neutral" marker-end="url(#arrowhead-neutral)" />
+
+  <!-- Step 4: External Feedback -->
+  <g transform="translate(690, 120)">
+    <rect x="0" y="0" width="90" height="100" class="box" />
+    <text x="45" y="40" class="text-title">External</text>
+    <text x="45" y="65" class="text-body">Input &amp;</text>
+    <text x="45" y="81" class="text-body">Editing</text>
+  </g>
+
+  <!-- Bottom safeguard banner -->
+  <g transform="translate(40, 275)">
+    <rect x="0" y="0" width="740" height="50" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+    <text x="370" y="30" class="text-body" style="fill: #2d3748; font-weight: 500;">
+      Safeguard: Establishes precedence before sharing with peers, editors, or automated language tools.
+    </text>
+  </g>
+<g opacity="0.72"><rect x="700" y="352" width="112" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><text x="756" y="366.0" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#64748b">scicoagent.com</text></g></svg>
